@@ -385,7 +385,8 @@ import {
   faChevronRight,
   faChevronLeft,
   faGift, 
-  faTicketAlt 
+  faTicketAlt,
+  faQrcode
 } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from "react-i18next";
 
@@ -404,6 +405,7 @@ import DailyTransactionReport from "../Customer/DailyTransaction";
 import InviteEmployeePage from "../Employee/InviteEmployeePage";
 import UserPurchaseChart from "../bar chart/UserPurchaseChart";
 import ContactUs from "../Contact/Contact";
+import JoinQrPage from "../Customer/JoinQrPage";
 
 const Shopdashboard = () => {
   const { t } = useTranslation();
@@ -537,6 +539,7 @@ const Shopdashboard = () => {
     { tab: "shopkeeper_setting", icon: faCog, label: t("shopdashboard.sidebar.settings") },
     { tab: "employee_management", icon: faUserTie, label: t("shopdashboard.sidebar.employees") },
     { tab: "subscription", icon: faCreditCard, label: t("shopdashboard.sidebar.subscription") },
+    { tab: "join_qr", icon: faQrcode, label: t("shopdashboard.sidebar.joinQR") },
     { tab: "contact_support", icon: faEnvelope, label: t("shopdashboard.sidebar.contactUs") },
   ];
 
@@ -917,6 +920,7 @@ const Shopdashboard = () => {
               {activeTab === "subscription" && <SubscriptionDashboard />}
               {activeTab === "employee_management" && <InviteEmployeePage />}
               {activeTab === "daily_transaction_report" && <DailyTransactionReport />}
+              {activeTab === "join_qr" && <JoinQrPage />}
               {activeTab === "contact_support" && <ContactUs />}
             </div>
           )}
