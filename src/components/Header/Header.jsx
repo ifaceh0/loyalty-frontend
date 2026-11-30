@@ -359,20 +359,90 @@ export default function Header() {
   const { setSidebarOpen } = useSidebar();
   const { t } = useTranslation();
 
+  // useEffect(() => {
+  //   const login = localStorage.getItem('isLoggedIn') === 'true';
+  //   setIsLoggedIn(login);
+  //   const name = localStorage.getItem('name');
+  //   if (name) setUserName(name);
+  //   setMobileMenuOpen(false);
+  // }, [location]);
+
+  // const handleLogout = async () => {
+  //   localStorage.clear();
+  //   document.cookie = "jwt=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+  //   navigate('/signin');
+  //   setMobileMenuOpen(false);
+  //   fetch(LOGOUT_API, { method: 'POST', credentials: 'include' }).catch(() => {});
+  // };
+
+  const clearClientSession = () => {
+    localStorage.clear();
+    setIsLoggedIn(false);
+    setUserName("");
+  };
+
   useEffect(() => {
-    const login = localStorage.getItem('isLoggedIn') === 'true';
-    setIsLoggedIn(login);
-    const name = localStorage.getItem('name');
-    if (name) setUserName(name);
-    setMobileMenuOpen(false);
-  }, [location]);
+    let cancelled = false;
+
+    const verifySession = async () => {
+      if (localStorage.getItem("isLoggedIn") !== "true") {
+        if (!cancelled) {
+          setIsLoggedIn(false);
+          setUserName("");
+        }
+        setMobileMenuOpen(false);
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/auth/current-user`, {
+          credentials: "include",
+        });
+        if (cancelled) return;
+
+        if (!res.ok) {
+          clearClientSession();
+          const path = location.pathname;
+          const isPrivate =
+            path.startsWith("/shopkeeper") ||
+            path.startsWith("/user") ||
+            path.startsWith("/employee");
+          if (isPrivate) navigate("/signin", { replace: true });
+          setMobileMenuOpen(false);
+          return;
+        }
+
+        setIsLoggedIn(true);
+        setUserName(localStorage.getItem("name") || "");
+      } catch {
+        if (!cancelled) {
+          setIsLoggedIn(localStorage.getItem("isLoggedIn") === "true");
+          setUserName(localStorage.getItem("name") || "");
+        }
+      }
+      setMobileMenuOpen(false);
+    };
+
+    verifySession();
+
+    const onVisible = () => {
+      if (document.visibilityState === "visible") verifySession();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+
+    return () => {
+      cancelled = true;
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [location, navigate]);
 
   const handleLogout = async () => {
-    localStorage.clear();
-    document.cookie = "jwt=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-    navigate('/signin');
+    try {
+      await fetch(LOGOUT_API, { method: "POST", credentials: "include" });
+    } catch {}
+    clearClientSession();
     setMobileMenuOpen(false);
-    fetch(LOGOUT_API, { method: 'POST', credentials: 'include' }).catch(() => {});
+    navigate("/signin");
   };
 
   const navLinkClasses = ({ isActive }) =>

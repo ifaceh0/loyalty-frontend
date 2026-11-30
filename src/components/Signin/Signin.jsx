@@ -50,14 +50,14 @@ function FloatingInput({
         name={name}
         value={value}
         onChange={onChange}
-        className="w-full h-10 pl-7 text-base text-gray-800 bg-transparent border-b border-gray-300 focus:outline-none focus:border-emerald-600 transition duration-200"
+        className="w-full h-10 pl-7 text-base text-gray-800 bg-transparent border-b border-gray-300 focus:outline-none focus:border-blue-600 transition duration-200"
         required
       />
       {ToggleIcon && (
         <button
           type="button"
           onClick={onToggle}
-          className="absolute right-0 top-8 text-gray-400 hover:text-emerald-600 transition"
+          className="absolute right-0 top-8 text-gray-400 hover:text-blue-600 transition"
         >
           <ToggleIcon className="h-5 w-5" />
         </button>
@@ -203,7 +203,8 @@ const Signin = () => {
   }, []);
 
   const generateCaptcha = () => {
-    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    // const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
     let text = "";
     for (let i = 0; i < 6; i++) {
       text += chars.charAt(Math.floor(Math.random() * chars.length));
@@ -248,7 +249,8 @@ const Signin = () => {
       return;
     }
 
-    if (captchaInput.trim().toUpperCase() !== captchaText) {
+    // if (captchaInput.trim().toUpperCase() !== captchaText) {
+    if (captchaInput.trim() !== captchaText) {
       setError(t("signin.error.invalidCaptcha"));
       generateCaptcha();
       setCaptchaInput("");
