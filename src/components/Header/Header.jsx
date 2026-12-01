@@ -350,8 +350,15 @@ import logo from '../../assets/logo.png';
 const LOGOUT_API = `${API_BASE_URL}/api/auth/logout`;
 
 export default function Header() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [userName, setUserName] = useState('');
+  // const [isLoggedIn, setIsLoggedIn] = useState(false);
+  // const [userName, setUserName] = useState('');
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    () => localStorage.getItem("isLoggedIn") === "true"
+  );
+  const [userName, setUserName] = useState(
+    () => localStorage.getItem("name") || ""
+  );
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const location = useLocation();

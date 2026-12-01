@@ -714,7 +714,6 @@
 
 
 
-
 import Select from "react-select";
 import React, { useEffect, useState } from "react";
 import { 
@@ -1068,9 +1067,65 @@ const ShopkeeperProfile = () => {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center py-32 text-center">
-        <FiLoader className="w-8 h-8 text-indigo-600 animate-spin mb-3" />
-        <p className="text-zinc-500 text-sm font-medium tracking-wide">Syncing Vendor Credentials...</p>
+      <div className="max-w-7xl mx-auto text-zinc-950 antialiased px-2 sm:px-0 py-6 animate-pulse">
+        {/* Skeleton Top Profile Header */}
+        <div className="flex flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-zinc-200/80">
+          <div className="space-y-2">
+            <div className="h-3 w-32 bg-zinc-200 rounded" />
+            <div className="h-7 w-52 bg-zinc-200 rounded-md" />
+          </div>
+          <div className="h-8 w-24 bg-zinc-200 rounded-full" />
+        </div>
+
+        <div className="space-y-6">
+          {/* Skeleton Section 1: Branding & Ownership */}
+          <div className="bg-white p-6 sm:p-8 rounded-md border border-zinc-200/80 shadow-sm">
+            <div className="flex items-center gap-2.5 border-b border-zinc-100 pb-4 mb-6">
+              <div className="w-9 h-9 bg-zinc-100 rounded-md border border-zinc-200/60" />
+              <div className="h-4 w-44 bg-zinc-200 rounded" />
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div className="lg:col-span-4 bg-zinc-50 border border-zinc-200 rounded-md p-5 flex flex-col items-center justify-center space-y-3">
+                <div className="h-3 w-24 bg-zinc-200 rounded" />
+                <div className="w-24 h-24 sm:w-28 sm:h-28 bg-zinc-200/80 rounded-2xl" />
+              </div>
+              <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <div className="h-3 w-24 bg-zinc-200 rounded" />
+                  <div className="h-10 w-full bg-zinc-200/80 rounded-md" />
+                </div>
+                <div className="space-y-2">
+                  <div className="h-3 w-28 bg-zinc-200 rounded" />
+                  <div className="h-10 w-full bg-zinc-200/80 rounded-md" />
+                </div>
+                <div className="sm:col-span-2 space-y-2">
+                  <div className="h-3 w-20 bg-zinc-200 rounded" />
+                  <div className="h-10 w-full bg-zinc-200/80 rounded-md" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Skeleton Section 2: Business & Location */}
+          <div className="bg-white p-6 sm:p-8 rounded-md border border-zinc-200/80 shadow-sm">
+            <div className="flex items-center gap-2.5 border-b border-zinc-100 pb-4 mb-6">
+              <div className="w-9 h-9 bg-zinc-100 rounded-md border border-zinc-200/60" />
+              <div className="h-4 w-52 bg-zinc-200 rounded" />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[1, 2, 3, 4, 5, 6, 7].map((field) => (
+                <div key={field} className="space-y-2">
+                  <div className="h-3 w-24 bg-zinc-200 rounded" />
+                  <div className="h-10 w-full bg-zinc-200/80 rounded-md" />
+                </div>
+              ))}
+              <div className="sm:col-span-2 space-y-2">
+                <div className="h-3 w-28 bg-zinc-200 rounded" />
+                <div className="h-[46px] w-full bg-zinc-200/80 rounded-md" />
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     );
   }
