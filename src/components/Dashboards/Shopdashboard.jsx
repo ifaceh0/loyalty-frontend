@@ -385,7 +385,8 @@ import {
   faChevronRight,
   faChevronLeft,
   faGift, 
-  faTicketAlt 
+  faTicketAlt,
+  faQrcode
 } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from "react-i18next";
 
@@ -404,6 +405,7 @@ import DailyTransactionReport from "../Customer/DailyTransaction";
 import InviteEmployeePage from "../Employee/InviteEmployeePage";
 import UserPurchaseChart from "../bar chart/UserPurchaseChart";
 import ContactUs from "../Contact/Contact";
+import JoinQrPage from "../Customer/JoinQrPage";
 
 const Shopdashboard = () => {
   const { t } = useTranslation();
@@ -537,6 +539,7 @@ const Shopdashboard = () => {
     { tab: "shopkeeper_setting", icon: faCog, label: t("shopdashboard.sidebar.settings") },
     { tab: "employee_management", icon: faUserTie, label: t("shopdashboard.sidebar.employees") },
     { tab: "subscription", icon: faCreditCard, label: t("shopdashboard.sidebar.subscription") },
+    { tab: "join_qr", icon: faQrcode, label: t("shopdashboard.sidebar.joinQR") },
     { tab: "contact_support", icon: faEnvelope, label: t("shopdashboard.sidebar.contactUs") },
   ];
 
@@ -578,10 +581,10 @@ const Shopdashboard = () => {
       >
         <div className="flex flex-col h-full p-4">
           {/* Header Area */}
-          <div className={`flex items-center mb-8 h-10 ${isExpanded || sidebarOpen ? "justify-between" : "justify-center"}`}>
+          <div className={`flex items-center mb-6 h-10 ${isExpanded || sidebarOpen ? "justify-between" : "justify-center"}`}>
             {(isExpanded || sidebarOpen) && (
               <div className="flex items-center gap-2.5 ml-2 animate-fade-in">
-                <div className="w-8 h-8 rounded-md bg-indigo-600 flex items-center justify-center text-white shadow-sm shadow-indigo-600/20 shrink-0">
+                <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white shadow-sm shadow-indigo-600/20 shrink-0">
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M13 10V3L4 14h7v7l9-11h-7z" />
                   </svg>
@@ -615,7 +618,7 @@ const Shopdashboard = () => {
           </div>
 
           {/* Navigation Items */}
-          <nav className="flex-1 space-y-5 sm:space-y-3 mt-4">
+          <nav className="flex-1 space-y-3 sm:space-y-2 mt-2">
             {menuItems.map(({ tab, icon, label }) => {
               const isActive = activeTab === tab;
               const showText = isExpanded || sidebarOpen;
@@ -627,7 +630,7 @@ const Shopdashboard = () => {
                     setActiveTab(tab);
                     if (sidebarOpen) setSidebarOpen(false);
                   }}
-                  className={`flex items-center w-full p-3 transition-all group relative
+                  className={`flex items-center w-full p-2 transition-all group relative
                     ${isActive 
                       ? "bg-white text-slate-600 hover:bg-slate-50 hover:text-blue-600" 
                       : "text-slate-600 hover:bg-slate-50 hover:text-blue-600"}
@@ -648,11 +651,11 @@ const Shopdashboard = () => {
             })}
 
             {(hasReferral || hasCoupon) && (
-              <div className={`pt-4 mt-4 border-t border-slate-200 ${!isExpanded && !sidebarOpen ? "px-0" : ""}`}>
+              <div className={`pt-2 mt-2 border-t border-slate-200 ${!isExpanded && !sidebarOpen ? "px-0" : ""}`}>
                 {hasReferral && (
                   <button
                     onClick={() => goToOtherApp("referral")}
-                    className={`flex items-center w-full p-3 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-all group relative
+                    className={`flex items-center w-full p-2 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-all group relative
                       ${!isExpanded && !sidebarOpen ? "justify-center" : "justify-start"}
                     `}
                   >
@@ -671,7 +674,7 @@ const Shopdashboard = () => {
                 {hasCoupon && (
                   <button
                     onClick={() => goToOtherApp("coupon")}
-                    className={`flex items-center w-full p-3 text-slate-600 hover:bg-orange-50 hover:text-orange-700 transition-all group relative
+                    className={`flex items-center w-full p-2 text-slate-600 hover:bg-orange-50 hover:text-orange-700 transition-all group relative
                       ${!isExpanded && !sidebarOpen ? "justify-center" : "justify-start"}
                     `}
                   >
@@ -917,6 +920,7 @@ const Shopdashboard = () => {
               {activeTab === "subscription" && <SubscriptionDashboard />}
               {activeTab === "employee_management" && <InviteEmployeePage />}
               {activeTab === "daily_transaction_report" && <DailyTransactionReport />}
+              {activeTab === "join_qr" && <JoinQrPage />}
               {activeTab === "contact_support" && <ContactUs />}
             </div>
           )}

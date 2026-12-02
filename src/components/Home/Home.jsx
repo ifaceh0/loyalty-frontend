@@ -428,7 +428,7 @@ export default function Home() {
 
               {/* Secondary CTA: Soft Ghost/Border Style */}
               <motion.a
-                href="https://subscription-frontend-psi.vercel.app/subscription"
+                href="https://subscription.ifaceh.com/subscription"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.02, y: -2, backgroundColor: '#f8fafc' }}

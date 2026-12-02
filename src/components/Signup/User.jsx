@@ -667,14 +667,32 @@ function UserSignup() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
+  const [joiningShopName, setJoiningShopName] = useState("");
   const canvasRef = useRef(null);
   const audioRef = useRef(null);
 
   useEffect(() => {
     const queryParams = new URLSearchParams(location.search);
-    const shopId = queryParams.get("referralShopId"); 
+    const shopId = queryParams.get("referralShopId");
+    const token = queryParams.get("token");
     if (shopId) {
       setReferralShopId(shopId);
+    } else if (token) {
+      (async () => {
+        try {
+          const res = await fetch(
+            `${API_BASE_URL}/api/public/resolve-join-token?token=${encodeURIComponent(token)}`
+          );
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data.shopId) {
+            setReferralShopId(data.shopId);
+            setJoiningShopName(data.companyName || data.shopName || "");
+          }
+        } catch (err) {
+          console.error("Failed to resolve join token", err);
+        }
+      })();
     }
     if (step === 2) generateCaptcha();
   }, [step, location.search]);
@@ -1021,6 +1039,12 @@ function UserSignup() {
         {successMessage && (
           <p className="text-green-700 text-sm sm:text-base text-center mb-5 sm:mb-6 border border-green-300 bg-green-50 p-3 rounded">
             🎉 {successMessage}
+          </p>
+        )}
+
+        {joiningShopName && (
+          <p className="text-center text-sm text-indigo-700 bg-indigo-50 border border-indigo-100 rounded-lg py-2 px-3 mb-4">
+            You are joining <strong>{joiningShopName}</strong>’s Loyalty Program
           </p>
         )}
 

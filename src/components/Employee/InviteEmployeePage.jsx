@@ -460,7 +460,6 @@
 
 
 
-
 import { useState, useEffect } from 'react';
 import {
   Mail, Phone, Users, Plus, Trash2, RefreshCw,
@@ -637,9 +636,32 @@ export default function InviteEmployeePage() {
         </div>
 
         {fetching ? (
-          <div className="bg-white border border-zinc-200 rounded-md flex flex-col items-center justify-center py-28 text-center shadow-sm">
-            <Loader2 className="w-8 h-8 animate-spin text-indigo-600 mb-3" />
-            <p className="text-zinc-500 text-sm font-medium tracking-wide">Retrieving Team Structure...</p>
+          <div className="bg-white border border-zinc-200/80 rounded-md shadow-sm overflow-hidden animate-pulse">
+            {/* Skeleton Tab Controls Bar */}
+            <div className="border-b border-zinc-100 bg-zinc-50/40 p-2 flex gap-2">
+              <div className="h-10 w-40 bg-zinc-200/80 rounded-md" />
+              <div className="h-10 w-40 bg-zinc-200/60 rounded-md" />
+            </div>
+
+            {/* Skeleton List Items */}
+            <div className="p-6 space-y-3">
+              {[1, 2, 3].map((row) => (
+                <div
+                  key={row}
+                  className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-zinc-50/40 border border-zinc-200/80 rounded-md gap-4"
+                >
+                  <div className="flex items-center gap-4 min-w-0 flex-1">
+                    <div className="w-10 h-10 rounded-md bg-zinc-200 shrink-0" />
+                    <div className="space-y-2 flex-1 max-w-md">
+                      <div className="h-4 w-40 bg-zinc-200 rounded" />
+                      <div className="h-3 w-52 bg-zinc-200/80 rounded" />
+                      <div className="h-2.5 w-32 bg-zinc-100 rounded" />
+                    </div>
+                  </div>
+                  <div className="h-8 w-24 bg-zinc-200/80 rounded-full shrink-0" />
+                </div>
+              ))}
+            </div>
           </div>
         ) : (
           <div className="bg-white border border-zinc-200/80 rounded-md shadow-sm overflow-hidden">

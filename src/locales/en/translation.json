@@ -667,7 +667,8 @@
       "subscription": "Subscription",
       "employees": "Employee Manage",
       "transactions": "Daily Transaction",
-      "contactUs": "Contact Us"
+      "contactUs": "Contact Us",
+      "joinQR": "Customer Join QR"
     },
     "monthlySales": {
       "title": "Monthly Sales (Last 12 Months)",

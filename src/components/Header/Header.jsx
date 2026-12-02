@@ -351,7 +351,14 @@ const LOGOUT_API = `${API_BASE_URL}/api/auth/logout`;
 
 export default function Header() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [userName, setUserName] = useState('');
+  // const [userName, setUserName] = useState('');
+  // const [isLoggedIn, setIsLoggedIn] = useState(
+  //   () => localStorage.getItem("isLoggedIn") === "true"
+  // );
+  const [userName, setUserName] = useState(
+    () => localStorage.getItem("name") || ""
+  );
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const location = useLocation();
@@ -359,20 +366,90 @@ export default function Header() {
   const { setSidebarOpen } = useSidebar();
   const { t } = useTranslation();
 
+  // useEffect(() => {
+  //   const login = localStorage.getItem('isLoggedIn') === 'true';
+  //   setIsLoggedIn(login);
+  //   const name = localStorage.getItem('name');
+  //   if (name) setUserName(name);
+  //   setMobileMenuOpen(false);
+  // }, [location]);
+
+  // const handleLogout = async () => {
+  //   localStorage.clear();
+  //   document.cookie = "jwt=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+  //   navigate('/signin');
+  //   setMobileMenuOpen(false);
+  //   fetch(LOGOUT_API, { method: 'POST', credentials: 'include' }).catch(() => {});
+  // };
+
+  const clearClientSession = () => {
+    localStorage.clear();
+    setIsLoggedIn(false);
+    setUserName("");
+  };
+
   useEffect(() => {
-    const login = localStorage.getItem('isLoggedIn') === 'true';
-    setIsLoggedIn(login);
-    const name = localStorage.getItem('name');
-    if (name) setUserName(name);
-    setMobileMenuOpen(false);
-  }, [location]);
+    let cancelled = false;
+
+    const verifySession = async () => {
+      if (localStorage.getItem("isLoggedIn") !== "true") {
+        if (!cancelled) {
+          setIsLoggedIn(false);
+          setUserName("");
+        }
+        setMobileMenuOpen(false);
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/auth/current-user`, {
+          credentials: "include",
+        });
+        if (cancelled) return;
+
+        if (!res.ok) {
+          clearClientSession();
+          const path = location.pathname;
+          const isPrivate =
+            path.startsWith("/shopkeeper") ||
+            path.startsWith("/user") ||
+            path.startsWith("/employee");
+          if (isPrivate) navigate("/signin", { replace: true });
+          setMobileMenuOpen(false);
+          return;
+        }
+
+        setIsLoggedIn(true);
+        setUserName(localStorage.getItem("name") || "");
+      } catch {
+        if (!cancelled) {
+          setIsLoggedIn(localStorage.getItem("isLoggedIn") === "true");
+          setUserName(localStorage.getItem("name") || "");
+        }
+      }
+      setMobileMenuOpen(false);
+    };
+
+    verifySession();
+
+    const onVisible = () => {
+      if (document.visibilityState === "visible") verifySession();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+
+    return () => {
+      cancelled = true;
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [location, navigate]);
 
   const handleLogout = async () => {
-    localStorage.clear();
-    document.cookie = "jwt=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-    navigate('/signin');
+    try {
+      await fetch(LOGOUT_API, { method: "POST", credentials: "include" });
+    } catch {}
+    clearClientSession();
     setMobileMenuOpen(false);
-    fetch(LOGOUT_API, { method: 'POST', credentials: 'include' }).catch(() => {});
+    navigate("/signin");
   };
 
   const navLinkClasses = ({ isActive }) =>
@@ -411,7 +488,7 @@ export default function Header() {
           ))}
           
           <a 
-            href="https://subscription-frontend-psi.vercel.app/subscription" 
+            href="https://subscription.ifaceh.com/subscription" 
             target="_blank" 
             rel="noopener noreferrer" 
             className={`${linkStyles} flex items-center gap-2`} 
@@ -441,7 +518,7 @@ export default function Header() {
         <motion.div variants={itemVariants} className="space-y-4 pt-4 border-t border-slate-50">
           <p className="text-xs font-black uppercase tracking-[0.2em] text-slate-400">{t('header.signUp')}</p>
           <div className="grid gap-3">
-            <a href="https://subscription-frontend-psi.vercel.app/subscription" className="w-full py-2 bg-slate-50 hover:bg-slate-200 text-slate-700 font-bold rounded-full border border-slate-100 text-center">{t('header.signUpShopkeeper')}</a>
+            <a href="https://subscription.ifaceh.com/subscription" className="w-full py-2 bg-slate-50 hover:bg-slate-200 text-slate-700 font-bold rounded-full border border-slate-100 text-center">{t('header.signUpShopkeeper')}</a>
             <NavLink to="/signup-user" className="w-full py-2 bg-slate-50 hover:bg-slate-200 text-slate-700 font-bold rounded-full border border-slate-100 text-center">{t('header.signUpUser')}</NavLink>
           </div>
         </motion.div>
@@ -517,7 +594,7 @@ export default function Header() {
             )}
 
             <span className="text-[7px] sm:text-[8px] text-slate-400 tracking-wider uppercase">
-              powered by <span className="font-bold text-slate-500">interfacehub</span>
+              powered by <span className="font-bold text-slate-500">interface hub</span>
             </span>
           </div>
         </div>
@@ -529,7 +606,7 @@ export default function Header() {
               <NavLink to="/" className={navLinkClasses}>{t('header.home')}</NavLink>
               <NavLink to="/features" className={navLinkClasses}>{t('header.features')}</NavLink>
               <NavLink to="/resources" className={navLinkClasses}>{t('header.resources')}</NavLink>
-              <a href="https://subscription-frontend-psi.vercel.app/subscription" target="_blank" rel="noopener noreferrer" className="px-4 py-1.5 text-sm font-bold tracking-tight text-slate-500 hover:text-slate-900 hover:bg-slate-50 rounded-full transition-colors">
+              <a href="https://subscription.ifaceh.com/subscription" target="_blank" rel="noopener noreferrer" className="px-4 py-1.5 text-sm font-bold tracking-tight text-slate-500 hover:text-slate-900 hover:bg-slate-50 rounded-full transition-colors">
                 {t('header.subscription')}
               </a>
               <NavLink to="/onboarding-guide" className={navLinkClasses}>{t('header.faq')}</NavLink>
@@ -551,7 +628,7 @@ export default function Header() {
               <div className="relative group">
                 <button className="bg-slate-900 text-white px-6 py-2 rounded-full text-sm font-bold hover:bg-blue-600 transition-all shadow-lg active:scale-95">{t('header.signUp')}</button>
                 <div className="absolute right-0 mt-3 w-52 bg-white border border-slate-100 rounded-md shadow-2xl py-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 z-50 ring-1 ring-black/5">
-                  <a href="https://subscription-frontend-psi.vercel.app/subscription" target="_blank" rel="noopener noreferrer" className="block px-5 py-1.5 text-sm font-bold text-slate-600 hover:bg-blue-50 hover:text-blue-600 border-b border-slate-50">{t('header.signUpShopkeeper')}</a>
+                  <a href="https://subscription.ifaceh.com/subscription" target="_blank" rel="noopener noreferrer" className="block px-5 py-1.5 text-sm font-bold text-slate-600 hover:bg-blue-50 hover:text-blue-600 border-b border-slate-50">{t('header.signUpShopkeeper')}</a>
                   <NavLink to="/signup-user" className="block px-5 py-1.5 text-sm font-bold text-slate-600 hover:bg-blue-50 hover:text-blue-600">{t('header.signUpUser')}</NavLink>
                 </div>
               </div>

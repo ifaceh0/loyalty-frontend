@@ -577,7 +577,6 @@
 
 
 
-
 import React, { useState, useEffect } from "react";
 import { FiTrash2, FiX, FiEdit3, FiSave, FiPlus, FiLoader, FiSettings, FiAward, FiTarget, FiZap, FiCalendar } from "react-icons/fi";
 import { useTranslation } from "react-i18next"; 
@@ -822,9 +821,78 @@ const ShopkeeperSetting = () => {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center py-32 text-center">
-        <FiLoader className="w-8 h-8 text-indigo-600 animate-spin mb-3" />
-        <p className="text-zinc-500 text-sm font-medium tracking-wide">Syncing Config Parameters...</p>
+      <div className="max-w-7xl mx-auto text-zinc-950 antialiased px-2 sm:px-0 py-6 animate-pulse">
+        {/* Skeleton Top Profile Header */}
+        <div className="flex flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-zinc-200/80">
+          <div className="space-y-2">
+            <div className="h-3 w-32 bg-zinc-200 rounded" />
+            <div className="h-7 w-56 bg-zinc-200 rounded-md" />
+          </div>
+          <div className="h-8 w-24 bg-zinc-200 rounded-full" />
+        </div>
+
+        <div className="space-y-6">
+          {/* Skeleton Section 1: Basic Settings */}
+          <div className="p-6 sm:p-8 rounded-md border border-zinc-200/60 bg-white shadow-sm">
+            <div className="flex items-center gap-2.5 border-b border-zinc-100 pb-4 mb-6">
+              <div className="w-9 h-9 bg-zinc-100 rounded-md border border-zinc-200/60" />
+              <div className="h-4 w-44 bg-zinc-200 rounded" />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {[1, 2, 3].map((item) => (
+                <div
+                  key={item}
+                  className="flex flex-col gap-2.5 bg-zinc-50/50 border border-zinc-200/60 rounded-md p-4 shadow-inner"
+                >
+                  <div className="h-3 w-28 bg-zinc-200 rounded" />
+                  <div className="h-9 w-full bg-zinc-200/80 rounded-md" />
+                  <div className="h-2.5 w-40 bg-zinc-100 rounded mt-0.5" />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Skeleton Section 2: Advanced Tiers */}
+          <div className="p-6 sm:p-8 rounded-md border border-zinc-200/60 bg-white shadow-sm">
+            <div className="flex items-center gap-2.5 border-b border-zinc-100 pb-4 mb-6">
+              <div className="w-9 h-9 bg-zinc-100 rounded-md border border-zinc-200/60" />
+              <div className="h-4 w-48 bg-zinc-200 rounded" />
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {[1, 2].map((col) => (
+                <div key={col} className="space-y-4">
+                  <div className="border-b border-zinc-100 pb-2 space-y-1.5">
+                    <div className="h-4 w-36 bg-zinc-200 rounded" />
+                    <div className="h-3 w-52 bg-zinc-100 rounded" />
+                  </div>
+                  <div className="flex items-center gap-3 bg-zinc-50/50 border border-zinc-200/80 p-3.5 rounded-md">
+                    <div className="h-3 w-6 bg-zinc-200 rounded" />
+                    <div className="grid grid-cols-2 gap-3 flex-1">
+                      <div className="h-8 bg-zinc-200/80 rounded-md" />
+                      <div className="h-8 bg-zinc-200/80 rounded-md" />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Skeleton Section 3: Campaigns */}
+          <div className="p-6 sm:p-8 rounded-md border border-zinc-200/60 bg-white shadow-sm">
+            <div className="flex items-center gap-2.5 border-b border-zinc-100 pb-4 mb-6">
+              <div className="w-9 h-9 bg-zinc-100 rounded-md border border-zinc-200/60" />
+              <div className="h-4 w-52 bg-zinc-200 rounded" />
+            </div>
+            <div className="p-5 border border-zinc-200/80 bg-zinc-50/30 rounded-md space-y-4">
+              <div className="h-3.5 w-28 bg-zinc-200 rounded" />
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {[1, 2, 3, 4].map((field) => (
+                  <div key={field} className="h-9 bg-zinc-200/80 rounded-md" />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     );
   }

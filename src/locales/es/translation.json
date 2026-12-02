@@ -725,7 +725,8 @@
       "subscription": "Suscripción",
       "employees": "Gestión de Empleados",
       "transactions": "Transacciones Diarias",
-      "contactUs": "Contáctanos"
+      "contactUs": "Contáctanos",
+      "joinQR": "Cliente unirse QR"
     },
     "monthlySales": {
       "title": "Ventas Mensuales (Últimos 12 Meses)",
