@@ -240,19 +240,19 @@ const ShopDetails = () => {
       icon: faGift,
       color: 'bg-orange-500',
       description: t('shopDetails.appDescriptions.loyalty'),
-      url: 'https://loyalty-frontend-mu.vercel.app'
+      url: 'https://loyalty.ifaceh.com'
     },
     Referral: {
       icon: faUsers,
       color: 'bg-blue-600',
       description: t('shopDetails.appDescriptions.referral'),
-      url: 'https://referal-couponcode-frontend.vercel.app'
+      url: 'https://referral-coupon.ifaceh.com'
     },
     Coupons: {
       icon: faTicketAlt,
       color: 'bg-emerald-500',
       description: t('shopDetails.appDescriptions.coupons'),
-      url: 'https://referal-couponcode-frontend.vercel.app'
+      url: 'https://referral-coupon.ifaceh.com'
     }
   };
 

@@ -10,7 +10,7 @@ export default function ShopkeeperFullFlowDemo() {
   const { t } = useTranslation();
   const [showFAQ, setShowFAQ] = useState({});
 
-  const SUBSCRIPTION_URL = "https://subscription-frontend-psi.vercel.app/subscription";
+  const SUBSCRIPTION_URL = "https://subscription.ifaceh.com/subscription";
 
   const steps = [
     {

@@ -275,7 +275,7 @@ const Signin = () => {
         if (data.error?.includes("subscription") && data.error?.includes("Loyalty")) {
           setSubscriptionMessage(t("signin.subscriptionMessage"));
           setTimeout(() => {
-            window.location.href = "https://subscription-frontend-psi.vercel.app/subscription";
+            window.location.href = "https://subscription.ifaceh.com/subscription";
           }, 5000);
           return;
         }

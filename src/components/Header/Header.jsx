@@ -350,11 +350,11 @@ import logo from '../../assets/logo.png';
 const LOGOUT_API = `${API_BASE_URL}/api/auth/logout`;
 
 export default function Header() {
-  // const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   // const [userName, setUserName] = useState('');
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    () => localStorage.getItem("isLoggedIn") === "true"
-  );
+  // const [isLoggedIn, setIsLoggedIn] = useState(
+  //   () => localStorage.getItem("isLoggedIn") === "true"
+  // );
   const [userName, setUserName] = useState(
     () => localStorage.getItem("name") || ""
   );
@@ -488,7 +488,7 @@ export default function Header() {
           ))}
           
           <a 
-            href="https://subscription-frontend-psi.vercel.app/subscription" 
+            href="https://subscription.ifaceh.com/subscription" 
             target="_blank" 
             rel="noopener noreferrer" 
             className={`${linkStyles} flex items-center gap-2`} 
@@ -518,7 +518,7 @@ export default function Header() {
         <motion.div variants={itemVariants} className="space-y-4 pt-4 border-t border-slate-50">
           <p className="text-xs font-black uppercase tracking-[0.2em] text-slate-400">{t('header.signUp')}</p>
           <div className="grid gap-3">
-            <a href="https://subscription-frontend-psi.vercel.app/subscription" className="w-full py-2 bg-slate-50 hover:bg-slate-200 text-slate-700 font-bold rounded-full border border-slate-100 text-center">{t('header.signUpShopkeeper')}</a>
+            <a href="https://subscription.ifaceh.com/subscription" className="w-full py-2 bg-slate-50 hover:bg-slate-200 text-slate-700 font-bold rounded-full border border-slate-100 text-center">{t('header.signUpShopkeeper')}</a>
             <NavLink to="/signup-user" className="w-full py-2 bg-slate-50 hover:bg-slate-200 text-slate-700 font-bold rounded-full border border-slate-100 text-center">{t('header.signUpUser')}</NavLink>
           </div>
         </motion.div>
@@ -606,7 +606,7 @@ export default function Header() {
               <NavLink to="/" className={navLinkClasses}>{t('header.home')}</NavLink>
               <NavLink to="/features" className={navLinkClasses}>{t('header.features')}</NavLink>
               <NavLink to="/resources" className={navLinkClasses}>{t('header.resources')}</NavLink>
-              <a href="https://subscription-frontend-psi.vercel.app/subscription" target="_blank" rel="noopener noreferrer" className="px-4 py-1.5 text-sm font-bold tracking-tight text-slate-500 hover:text-slate-900 hover:bg-slate-50 rounded-full transition-colors">
+              <a href="https://subscription.ifaceh.com/subscription" target="_blank" rel="noopener noreferrer" className="px-4 py-1.5 text-sm font-bold tracking-tight text-slate-500 hover:text-slate-900 hover:bg-slate-50 rounded-full transition-colors">
                 {t('header.subscription')}
               </a>
               <NavLink to="/onboarding-guide" className={navLinkClasses}>{t('header.faq')}</NavLink>
@@ -628,7 +628,7 @@ export default function Header() {
               <div className="relative group">
                 <button className="bg-slate-900 text-white px-6 py-2 rounded-full text-sm font-bold hover:bg-blue-600 transition-all shadow-lg active:scale-95">{t('header.signUp')}</button>
                 <div className="absolute right-0 mt-3 w-52 bg-white border border-slate-100 rounded-md shadow-2xl py-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 z-50 ring-1 ring-black/5">
-                  <a href="https://subscription-frontend-psi.vercel.app/subscription" target="_blank" rel="noopener noreferrer" className="block px-5 py-1.5 text-sm font-bold text-slate-600 hover:bg-blue-50 hover:text-blue-600 border-b border-slate-50">{t('header.signUpShopkeeper')}</a>
+                  <a href="https://subscription.ifaceh.com/subscription" target="_blank" rel="noopener noreferrer" className="block px-5 py-1.5 text-sm font-bold text-slate-600 hover:bg-blue-50 hover:text-blue-600 border-b border-slate-50">{t('header.signUpShopkeeper')}</a>
                   <NavLink to="/signup-user" className="block px-5 py-1.5 text-sm font-bold text-slate-600 hover:bg-blue-50 hover:text-blue-600">{t('header.signUpUser')}</NavLink>
                 </div>
               </div>
