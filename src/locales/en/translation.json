@@ -845,40 +845,128 @@
   },
 
   "customerLookup": {
+    "header": {
+      "title": "Customer Engagement",
+      "subtitle": "Manage customer lookups, loyalty transactions, and customer invitations."
+    },
+    "nav": {
+      "goToReferral": "Go to Referral",
+      "goToCoupon": "Go to Coupon"
+    },
+    "interaction": {
+      "title": "Customer Interaction",
+      "subtitle": "Scan a customer pass, search existing profiles, or invite a new customer."
+    },
+    "workflow": {
+      "heading": "How Customer Transactions Work",
+      "subheading": "Follow these steps at checkout to look up a customer and record loyalty points.",
+      "step1Title": "Identify Customer",
+      "step1Desc": "Scan a customer QR code or look up their profile using a registered phone number or email address.",
+      "step2Title": "Verify Customer",
+      "step2Desc": "Customer identity, shop association, and current loyalty points balance are verified.",
+      "step3Title": "Enter Purchase Amount",
+      "step3Desc": "Enter the purchase amount and review reward eligibility or transaction preview details.",
+      "step4Title": "Confirm Transaction",
+      "step4Desc": "Confirm the transaction to record points earned or rewards claimed and update the balance.",
+      "systemNote": "Customer profiles, association status, reward eligibility, and loyalty point balances are retrieved directly from the connected loyalty system."
+    },
     "shopName": "Shop Name",
     "defaultShopName": "Shop Name",
-    "statusActive":"Active Session",
-    "currentlyManaging":"Currently Managing",
-    "recommended":"Recommended",
+    "statusActive": "Active Session",
+    "currentlyManaging": "Currently Managing",
+    "recommended": "Recommended",
     "cards": {
-      "quickScan": { "title": "Quick Scan", "desc": "Use camera to identify instantly.", "button": "Open Scanner" },
-      "phone": { "title": "Phone Number", "placeholder": "Enter 10-digit mobile number", "error": "Must be exactly 10 digits", "note": "Must be a valid 10 digit number.", "button": "Search" },
-      "email": { "title": "Email Address", "placeholder": "Enter email address", "note": "Search by registered email.", "button": "Search" },
-      "invite": { "title": "Refer New Customer", "placeholder": "Customer's email address", "button": "Send Invite", "note": "Welcome email with signup link." }
+      "quickScan": {
+        "title": "Quick Scan",
+        "desc": "Use camera to identify instantly.",
+        "button": "Open Scanner"
+      },
+      "phone": {
+        "title": "Phone Number",
+        "placeholder": "Enter 10-digit mobile number",
+        "error": "Must be exactly 10 digits",
+        "note": "Must be a valid 10 digit number.",
+        "button": "Search"
+      },
+      "email": {
+        "title": "Email Address",
+        "placeholder": "Enter email address",
+        "note": "Search by registered email.",
+        "button": "Search"
+      },
+      "invite": {
+        "title": "Refer New Customer",
+        "placeholder": "Customer's email address",
+        "button": "Send Invite",
+        "note": "Welcome email with signup link."
+      }
     },
-    "transaction": { "title": "Loyalty Purchase", "details": "Transaction Details" },
-    "customer": { "info": "Customer Info", "name": "Name", "id": "ID", "shop": "Shop", "email": "Email", "phone": "Phone" },
-    "points": { "title": "Loyalty Points", "available": "Available Points", "updateNote": "Points update after confirming the purchase." },
-    "purchase": { "enterAmount": "Enter Total Purchase Amount ({{currency}})" },
+    "transaction": {
+      "title": "Loyalty Purchase",
+      "details": "Transaction Details",
+      "activeBadge": "Active Transaction",
+      "subtitle": "Review customer details and record a purchase."
+    },
+    "customer": {
+      "info": "Customer Info",
+      "name": "Name",
+      "id": "ID",
+      "shop": "Shop",
+      "email": "Email",
+      "phone": "Phone",
+      "associatedStatus": "Associated Customer",
+      "unassociatedStatus": "New Association"
+    },
+    "newCustomerTitle": "New Customer Notice",
+    "points": {
+      "title": "Loyalty Points",
+      "available": "Available Points",
+      "updateNote": "Points update after confirming the purchase.",
+      "verifiedLabel": "Verified Balance"
+    },
+    "purchase": {
+      "enterAmount": "Enter Total Purchase Amount ({{currency}})",
+      "sectionTitle": "Record Purchase"
+    },
     "newCustomerNote": "New customer! Profile will be created automatically.",
-    "guidance": { "enterAmount": "Customer found! Enter purchase amount." },
+    "guidance": {
+      "enterAmount": "Customer found! Enter purchase amount."
+    },
+    "claim": {
+      "eligibleTitle": "Milestone Reward Eligible!",
+      "eligibleText": "Claim a <span class=\"text-3xl font-extrabold text-green-600\">{{currency}}{{amount}}</span> reward.",
+      "minSpend": "Purchase at least <span class=\"font-bold text-blue-700\">{{currency}}{{amount}}</span> to qualify.",
+      "yesProceed": "Yes, Proceed to Claim",
+      "noPointsOnly": "No, Just Earn Points",
+      "confirmationTitle": "Are you sure?",
+      "confirmText": "Claim the {{currency}}{{amount}} reward?",
+      "yesClaim": "Yes, Claim",
+      "noCancel": "No, Cancel",
+      "badge": "Reward Available",
+      "rewardSelected": "Reward claim enabled"
+    },
     "buttons": {
-      "close": "Close", "search": "Search", "searching": "Searching...", "sending": "Sending...", "processing": "PROCESSING...",
-      "submitPreview": "Submit Purchase & Preview Points", "searchAnother": "Search Another Customer", "done": "Done", "closeRestart": "Close & Restart", "cancel": "Cancel"
+      "close": "Close",
+      "search": "Search",
+      "searching": "Searching...",
+      "sending": "Sending...",
+      "processing": "PROCESSING...",
+      "submitPreview": "Submit Purchase & Preview Points",
+      "searchAnother": "Search Another Customer",
+      "done": "Done",
+      "closeRestart": "Close & Restart",
+      "cancel": "Cancel"
     },
     "success": {
       "processedTitle": "PURCHASE PROCESSED",
       "claimedMessage": "Net purchase: {{currency}}{{net}}. \nDiscount of {{currency}}{{claimed}} applied. \nPoints earned: {{points}}. \nNew balance points: {{balance}}.",
       "normalMessage": "Net purchase: {{currency}}{{amount}}. \nPoints Earned: {{points}}{{signupBonusText}}. \nNew balance points: {{balance}}.",
-      "signupBonusText": " + Signup Bonus: {{signupBonus}}"
+      "signupBonusText": " + Signup Bonus: {{signupBonus}}",
+      "badge": "Transaction Confirmed"
     },
-    "error": { "title": "Operation Failed", "generic": "An error occurred." },
-    "claim": {
-      "eligibleTitle": "Milestone Reward Eligible!",
-      "eligibleText": "Claim a <span class=\"text-3xl font-extrabold text-green-600\">{{currency}}{{amount}}</span> reward.",
-      "minSpend": "Purchase at least <span class=\"font-bold text-blue-700\">{{currency}}{{amount}}</span> to qualify.",
-      "yesProceed": "Yes, Proceed to Claim", "noPointsOnly": "No, Just Earn Points",
-      "confirmationTitle": "Are you sure?", "confirmText": "Claim the {{currency}}{{amount}} reward?", "yesClaim": "Yes, Claim", "noCancel": "No, Cancel"
+    "error": {
+      "title": "Operation Failed",
+      "generic": "An error occurred."
     },
     "preview": {
       "title": "Confirm Purchase",
@@ -886,9 +974,11 @@
       "points": "Points Earned After purchase: <span class=\"font-bold text-cyan-600\">{{points}}</span>",
       "claimed": "Reward Claimed: <span class=\"font-bold text-green-600\">{{currency}}{{amount}}</span>",
       "signupBonus": "Signup Bonus Points: <span class=\"font-bold text-green-600\">{{bonus}}</span>",
-      "process": "Process Purchase"
+      "process": "Process Purchase",
+      "subtitle": "Review amounts and loyalty points before confirming."
     },
     "checkingEligibility": "Checking for eligible reward...",
+    "checkingEligibilitySubtext": "Verifying available loyalty rewards for this customer.",
     "na": "N/A",
     "alerts": {
       "phone10Digits": "Please enter exactly 10 digits (no country code or +)",
@@ -1111,33 +1201,87 @@
 
   "qrScanner": {
     "title": "Loyalty QR Processor",
+    "header": {
+      "title": "Scan Customer QR Code",
+      "subtitle": "Position the customer's loyalty QR code inside the scanning area to retrieve their profile."
+    },
+    "status": {
+      "active": "Scanner Active",
+      "initializing": "Initializing",
+      "verified": "Customer Verified"
+    },
     "buttons": {
-      "close": "Close Scanner",
+      "close": "Close",
       "processing": "PROCESSING...",
       "submitPreview": "Submit Purchase & Preview Points",
       "scanNext": "Scan Next Customer",
       "done": "Done",
       "closeRestart": "Close & Restart Scan",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "switchCamera": "Switch Camera"
     },
     "guidance": {
       "scanning": "Focus the QR code within the frame to scan.",
       "enterAmount": "Customer Scanned! Enter purchase amount."
     },
     "scanningInstruction": "Hold the customer’s QR code steadily in front of the camera",
-    "transaction": { "details": "Transaction Details" },
-    "customer": { "info": "Customer Info", "name": "Name", "id": "ID", "shop": "Shop", "email": "Email", "phone": "Phone" },
-    "points": { "title": "Loyalty Points", "available": "Earned Points", "updateNote": "Points update after confirming the purchase." },
-    "purchase": { "enterAmount": "Enter Total Purchase Amount ({{currency}})" },
+    "camera": {
+      "panelTitle": "Camera Preview",
+      "shortHint": "Hold the QR code steady within the frame for automatic verification."
+    },
+    "guide": {
+      "heading": "How to Scan",
+      "subheading": "Follow these steps to scan a customer loyalty QR code.",
+      "step1Title": "Allow Camera Access",
+      "step1Desc": "Enable camera permissions to start scanning.",
+      "step2Title": "Position QR Code",
+      "step2Desc": "Place the customer's QR code inside the scanning frame.",
+      "step3Title": "Verify Customer",
+      "step3Desc": "Customer details and loyalty balance will be retrieved automatically after a successful scan."
+    },
+    "privacy": {
+      "title": "Privacy & Security",
+      "description": "Camera scanning is used solely to identify customers and process loyalty transactions within the connected loyalty system."
+    },
+    "transaction": {
+      "title": "Loyalty Purchase",
+      "details": "Transaction Details",
+      "subtitle": "Review customer details and record a loyalty purchase."
+    },
+    "customer": {
+      "info": "Customer Info",
+      "name": "Name",
+      "id": "ID",
+      "shop": "Shop",
+      "email": "Email",
+      "phone": "Phone",
+      "associatedStatus": "Associated Customer",
+      "unassociatedStatus": "New Association"
+    },
+    "points": {
+      "title": "Loyalty Points",
+      "available": "Earned Points",
+      "updateNote": "Loyalty point balance reflects verified points from your loyalty account.",
+      "verifiedLabel": "Verified Balance"
+    },
+    "purchase": {
+      "enterAmount": "Enter Total Purchase Amount ({{currency}})",
+      "sectionTitle": "Record Purchase"
+    },
+    "newCustomerTitle": "New Customer Notice",
     "newCustomerNote": "New customer detected! This purchase will automatically create their loyalty profile and connect them to {{shopName}}.",
     "na": "N/A",
     "success": {
       "title": "PURCHASE PROCESSED",
       "claimed": "Discount of {{currency}}{{claimed}} applied. Net purchase: {{currency}}{{net}}. Points earned: {{points}}. New balance: {{balance}}.",
       "normal": "{{currency}}{{amount}} purchased. Points Earned: {{points}}{{signupBonusText}}. New balance: {{balance}}.",
-      "signupBonusText": " + Signup Bonus: {{bonus}}"
+      "signupBonusText": " + Signup Bonus: {{bonus}}",
+      "badge": "Transaction Confirmed"
     },
-    "error": { "title": "Operation Failed", "generic": "An error occurred. Please check the QR code and try again." },
+    "error": {
+      "title": "Operation Failed",
+      "generic": "An error occurred. Please check the QR code and try again."
+    },
     "errors": {
       "wrongShop": "QR Code Error: This code doesn't belong to your shop.",
       "verificationFailed": "Verification failed",
@@ -1150,7 +1294,10 @@
       "calculationFailed": "Failed to calculate points.",
       "processFailed": "Failed to process purchase.",
       "invalidPreview": "Invalid preview data. Please resubmit.",
-      "confirmFailed": "Failed to confirm purchase."
+      "confirmFailed": "Failed to confirm purchase.",
+      "permissionBlockedDetail": "Camera permission is blocked.\n\nPlease enable it:\n\nChrome → Settings → Site Settings → Camera → Allow",
+      "switchFailed": "Failed to switch camera. Please try again.",
+      "cameraInUse": "Cannot access this camera. It may be in use or permission denied."
     },
     "validation": {
       "amountPositive": "Please enter a valid amount (must be greater than {{currency}}0).",
@@ -1165,7 +1312,9 @@
       "confirmTitle": "Are you sure?",
       "confirmText": "Do you want to claim the <strong>{{currency}}{{amount}}</strong> reward?",
       "yesClaim": "Yes, Claim",
-      "noCancel": "No, Cancel"
+      "noCancel": "No, Cancel",
+      "badge": "Reward Available",
+      "rewardSelected": "Reward claim enabled"
     },
     "preview": {
       "title": "Confirm Purchase",
@@ -1173,11 +1322,11 @@
       "points": "Points Earned After purchase: <span class=\"font-bold text-cyan-600\">{{points}}</span>",
       "claimed": "Reward Claimed: <span class=\"font-bold text-green-600\">{{currency}}{{amount}}</span>",
       "signupBonus": "Signup Bonus Points: <span class=\"font-bold text-green-600\">{{bonus}}</span>",
-      "process": "Process Purchase"
+      "process": "Process Purchase",
+      "subtitle": "Review amounts and loyalty points before confirming."
     },
     "checkingEligibility": "Checking for eligible reward..."
   },
-
 
 
 
@@ -1195,6 +1344,7 @@
       "profile": "Profile",
       "transactions": "Transactions",
       "RegisteredShops": "Registered Shops",
+      "exploreShops": "Explore Shops",
       "contactUs": "Contact Us"
     }
   },

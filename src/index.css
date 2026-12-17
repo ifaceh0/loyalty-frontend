@@ -1,6 +1,35 @@
-/* @tailwind base;
+/* 
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+
+html {
+  font-size: 16px;     
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply min-h-screen bg-gray-50 text-gray-900 antialiased;
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 15.5px;
+  }
+  
+  body {
+    line-height: 1.55;
+  }
+}
+
+small, .text-xs, .text-sm {
+  font-size: max(0.875rem, 14px) !important;
+}
 
 .card-glow:hover {
   box-shadow: 0 0 18px 4px rgba(128, 0, 128, 0.45);
@@ -13,50 +42,124 @@
 } */
 
 
+
+
+
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ──────────────────────────────────────────────── */
-/*           Better mobile + desktop typography      */
-/* ──────────────────────────────────────────────── */
+:root {
+  --lp-bg: #F8FAFC;
+  --lp-surface: #FFFFFF;
+  --lp-surface-subtle: #F1F5F9;
+  --lp-border: #E2E8F0;
+  --lp-text: #0F172A;
+  --lp-text-muted: #64748B;
+  --lp-primary: #4338CA;
+  --lp-secondary: #4F46E5;
+  --lp-accent: #6366F1;
+  --lp-nav-bg: #0F172A;
+  --lp-soft-bg: #EEF2FF;
+
+  --lp-success: #059669;
+  --lp-success-soft: #ECFDF5;
+  --lp-warning: #D97706;
+  --lp-warning-soft: #FFFBEB;
+  --lp-danger: #DC2626;
+  --lp-danger-soft: #FEF2F2;
+
+  --lp-header-height: 4rem;
+  --lp-sidebar-expanded: 16rem;
+  --lp-sidebar-collapsed: 4.5rem;
+}
+
+[data-role="shopkeeper"] {
+  --lp-bg: #F8FAFC;
+  --lp-surface: #FFFFFF;
+  --lp-surface-subtle: #F1F5F9;
+  --lp-border: #E2E8F0;
+  --lp-text: #0F172A;
+  --lp-text-muted: #64748B;
+  --lp-primary: #4338CA;
+  --lp-secondary: #4F46E5;
+  --lp-accent: #6366F1;
+  --lp-nav-bg: #0F172A;
+  --lp-soft-bg: #EEF2FF;
+}
+
+[data-role="user"] {
+  --lp-bg: #F4F8FD;
+  --lp-surface: #FFFFFF;
+  --lp-surface-subtle: #EDF3FA;
+  --lp-border: #D6E2F0;
+  --lp-text: #0F172A;
+  --lp-text-muted: #475569;
+  --lp-primary: #2563EB;
+  --lp-secondary: #1D4ED8;
+  --lp-accent: #3B82F6;
+  --lp-nav-bg: #0F172A;
+  --lp-soft-bg: #EFF6FF;
+}
+
+[data-role="employee"] {
+  --lp-bg: #F7F5FC;
+  --lp-surface: #FFFFFF;
+  --lp-surface-subtle: #F1EEF9;
+  --lp-border: #E0D8F3;
+  --lp-text: #0F172A;
+  --lp-text-muted: #475569;
+  --lp-primary: #7C3AED;
+  --lp-secondary: #6D28D9;
+  --lp-accent: #8B5CF6;
+  --lp-nav-bg: #1E1B4B;
+  --lp-soft-bg: #F5F3FF;
+}
 
 html {
-  font-size: 16px;           /* safe default — most phones respect it */
+  font-size: 16px;
   scroll-behavior: smooth;
 }
 
 body {
-  @apply min-h-screen bg-gray-50 text-gray-900 antialiased;
-  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  @apply min-h-screen bg-brand-bg text-brand-text font-sans antialiased overflow-x-hidden;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Slightly larger base text on phones — feels more comfortable */
 @media (max-width: 640px) {
   html {
-    font-size: 15.5px;       /* or 15px if you prefer even more compact */
+    font-size: 15.5px;
   }
-  
+
   body {
     line-height: 1.55;
   }
 }
 
-/* Optional: force minimum readable text size in very small elements */
-small, .text-xs, .text-sm {
-  font-size: max(0.875rem, 14px) !important;   /* prevents going below ~14px */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
-/* Your existing glow effects */
 .card-glow:hover {
-  box-shadow: 0 0 18px 4px rgba(128, 0, 128, 0.45);
-  transition: box-shadow 0.3s ease-in-out;
+  box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(148, 163, 184, 0.35);
+  transition: box-shadow 0.2s ease-in-out;
 }
 
 .button-glow:hover {
-  box-shadow: 0 0 16px 4px rgba(255, 193, 7, 0.6);
-  transition: box-shadow 0.3s ease-in-out;
+  box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.12);
+  transition: box-shadow 0.2s ease-in-out;
 }

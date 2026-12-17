@@ -1,12 +1,15 @@
 import { Navigate } from "react-router-dom";
+import { getRoleDashboardPath } from "./roleDashboardPaths.js";
 
 const PublicRoute = ({ children }) => {
+  const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
   const role = localStorage.getItem("role");
+  const roleDashboardPath = getRoleDashboardPath(role);
 
-  if (role) {
-    if (role === "SHOPKEEPER") return <Navigate to="/shopkeeper/dashboard" />;
-    if (role === "USER") return <Navigate to="/user/dashboard" />;
-    if (role === "EMPLOYEE") return <Navigate to="/employee/dashboard" />;
+  // Only redirect when both the login flag and a recognized role are present.
+  // Stale role values must not prevent a user from reaching the sign-in page.
+  if (isLoggedIn && roleDashboardPath) {
+    return <Navigate to={roleDashboardPath} replace />;
   }
 
   return children;

@@ -565,12 +565,12 @@ const buttonVariants = {
 function FlatInput({ label, name, value, onChange, type = "text", Icon, ToggleIcon, onToggle }) {
   return (
     <div className="flex flex-col space-y-1">
-      <label htmlFor={name} className="text-sm sm:text-base font-semibold text-gray-700 ml-1">
+      <label htmlFor={name} className="text-xs font-semibold text-gray-700 ml-1">
         {label}
       </label>
       
-      <div className="flex items-center w-full h-10 bg-white border border-slate-300 rounded transition-all duration-200 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-200">
-        {Icon && <Icon className="flex-shrink-0 ml-3 sm:ml-4 h-5 w-5 text-gray-400 transition-colors duration-200 focus-within:text-teal-600" />}
+      <div className="flex items-center w-full h-10 bg-white border border-slate-300 rounded-md transition-all duration-200 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-200">
+        {Icon && <Icon className="flex-shrink-0 ml-3 sm:ml-4 h-4 w-4 text-gray-400 transition-colors duration-200 focus-within:text-teal-600" />}
 
         <input
           type={type}
@@ -578,7 +578,7 @@ function FlatInput({ label, name, value, onChange, type = "text", Icon, ToggleIc
           id={name}
           value={value}
           onChange={onChange}
-          className="w-full h-full text-base sm:text-lg text-gray-900 bg-transparent px-3 outline-none"
+          className="w-full h-full text-sm text-gray-900 bg-transparent px-3 outline-none"
           required
         />
         
@@ -601,7 +601,7 @@ function CountrySelect({ label, name, value, onChange }) {
 
   return (
     <div className="flex flex-col space-y-1">
-      <label htmlFor={name} className="text-sm sm:text-base font-semibold text-gray-700 ml-1">
+      <label htmlFor={name} className="text-sm font-semibold text-gray-700 ml-1">
         {label}
       </label>
 
@@ -613,7 +613,7 @@ function CountrySelect({ label, name, value, onChange }) {
           name={name}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full h-full text-base sm:text-lg text-gray-900 bg-transparent px-3 outline-none"
+          className="w-full h-full text-sm text-gray-900 bg-transparent px-3 outline-none"
           required
         >
           <option value="" disabled>
@@ -954,151 +954,177 @@ function Shopkeeper() {
   };
 
   return (
-    // <div className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 py-16">
-    // <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-gradient-to-br from-slate-50 to-blue-50">
     <div className="min-h-screen grid lg:grid-cols-2 bg-[#fafafa]">
-    
-    {/* LEFT SIDE */}
-    <div className="hidden lg:flex flex-col items-center justify-center bg-white px-16 relative mb-16">
-      <div className="absolute top-24 left-20 w-6 h-6 bg-pink-200 rotate-45 opacity-60"></div>
-      <div className="absolute top-40 right-20 w-8 h-8 bg-orange-200 rotate-12 opacity-50"></div>
-      <div className="absolute bottom-32 left-32 w-5 h-5 bg-blue-200 rotate-45 opacity-60"></div>
 
-      {/* Logo */}
-      {/* <div className="absolute top-8 left-8 flex items-center gap-3">
-        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500 via-orange-500 to-blue-500 flex items-center justify-center text-white font-bold text-lg shadow-lg">
-          IH
-        </div>
+    {/* LEFT SIDE - PROFESSIONAL SAAS BRANDING PANEL */}
+    <div className="hidden lg:flex flex-col min-h-screen relative overflow-hidden bg-[#101828] text-white px-10 xl:px-14 py-10">
 
+      {/* Background decoration */}
+      <div className="absolute -top-32 -left-32 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/3 -right-32 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+
+      {/* Brand */}
+      <div className="relative z-10 flex items-center gap-3">
         <div>
-          <h3 className="font-extrabold text-2xl text-slate-900">
-            interface<span className="text-orange-500">hub</span>
-          </h3>
-          <p className="text-xs text-gray-500">
-            Powering Loyalty Experiences
-          </p>
+          <h2 className="text-lg font-bold tracking-tight text-white">
+            Loyalty Platform<span className="text-white">.</span>
+          </h2>
+          <p className="text-xs text-slate-400">Customer Engagement Platform</p>
         </div>
-      </div> */}
-
-      {/* Store Illustration */}
-      <div className="relative mb-8">
-
-        {/* Floating Circle Background */}
-        <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-48 h-48 bg-orange-100 rounded-full blur-2xl opacity-70"></div>
-
-        {/* Store */}
-        <div className="relative w-64 h-52">
-
-          {/* Roof */}
-          <div className="absolute top-0 left-8 right-8 h-10 flex overflow-hidden rounded-t-lg shadow-md">
-            <div className="flex-1 bg-orange-500"></div>
-            <div className="flex-1 bg-white"></div>
-            <div className="flex-1 bg-orange-500"></div>
-            <div className="flex-1 bg-white"></div>
-            <div className="flex-1 bg-orange-500"></div>
-            <div className="flex-1 bg-white"></div>
-          </div>
-
-          {/* Building */}
-          <div className="absolute top-8 left-6 right-6 h-36 bg-white rounded-lg shadow-xl border border-slate-200">
-
-            {/* Windows */}
-            <div className="flex gap-2 p-4">
-              <div className="flex-1 h-16 bg-blue-100 border rounded-lg"></div>
-              <div className="flex-1 h-16 bg-blue-100 border rounded-lg"></div>
-            </div>
-
-            {/* Door */}
-            <div className="absolute bottom-0 right-6 w-12 h-20 bg-amber-700 rounded-t-lg">
-              <div className="absolute top-3 left-2 right-2 h-6 bg-blue-100 rounded"></div>
-              <div className="absolute right-1 top-10 w-1.5 h-1.5 bg-yellow-300 rounded-full"></div>
-            </div>
-          </div>
-
-          {/* Loyalty Badge */}
-          <div className="absolute top-12 right-0 bg-green-500 text-white px-4 py-2 rounded-xl text-xs font-bold shadow-lg">
-            LOYALTY
-          </div>
-
-          {/* Bushes */}
-          <div className="absolute bottom-0 left-2 w-8 h-8 bg-green-400 rounded-full"></div>
-          <div className="absolute bottom-0 right-2 w-8 h-8 bg-green-400 rounded-full"></div>
-
-        </div>
-
       </div>
 
-      {/* Heading */}
-      <h1 className="text-3xl font-bold text-slate-900 text-center">
-        Activate Your Loyalty Program
-      </h1>
+      {/* Main Content */}
+      <div className="relative z-10 flex-1 flex flex-col max-w-2xl mx-auto w-full pt-10 pb-8">
 
-      <p className="text-gray-500 text-md text-center mt-4 max-w-md">
-        Join the loyalty program to start earning points,
-        unlock exclusive rewards and enjoy special perks.
-      </p>
-
-      {/* Features */}
-      <div className="mt-10 space-y-4 w-full max-w-md">
-
-        <div className="flex items-center gap-4 p-3 bg-white border rounded-xl shadow-sm">
-          <div className="w-14 h-12 rounded-xl bg-yellow-100 flex items-center justify-center text-xl">
-            🎁
-          </div>
-
-          <div>
-            <h3 className="font-bold text-md text-slate-900">
-              EARN REWARDS
-            </h3>
-
-            <p className="text-gray-500 text-xs">
-              Earn points on your purchases and redeem exciting rewards.
-            </p>
-          </div>
+        {/* Badge */}
+        <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full border border-indigo-400/20 bg-indigo-500/10 text-indigo-300 text-xs font-semibold mb-7">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          Smarter Customer Relationships
         </div>
 
-        <div className="flex items-center gap-4 p-3 bg-white border rounded-xl shadow-sm">
-          <div className="w-14 h-12 rounded-xl bg-pink-100 flex items-center justify-center text-4xl">
-            🏷️
+        {/* Heading */}
+        <h1 className="text-2xl font-bold leading-tight tracking-tight">
+          Turn Every Customer
+          <span className="block text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-blue-400 to-cyan-300">
+            Into a Loyal Customer.
+          </span>
+        </h1>
+
+        <p className="mt-6 text-xs leading-relaxed text-slate-400 max-w-xl">
+          Build stronger customer relationships, reward repeat purchases
+          and grow your business with one simple loyalty platform.
+        </p>
+
+        {/* Dashboard Preview */}
+        <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.06] backdrop-blur-xl p-5 shadow-2xl shadow-black/20">
+
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <p className="text-xs text-slate-400">Your business overview</p>
+              <h3 className="text-sm font-semibold mt-1">Shopkeeper Dashboard</h3>
+            </div>
+            <div className="flex items-center gap-2 text-xs text-emerald-400 bg-emerald-400/10 px-3 py-0.5 rounded-full">
+              <span className="w-1 h-1 rounded-full bg-emerald-400" />
+              Platform preview
+            </div>
           </div>
 
-          <div>
-            <h3 className="font-bold text-md text-slate-900">
-              EXCLUSIVE OFFERS
-            </h3>
+          {/* Metric Cards - Illustrative preview, not live data */}
+          <div className="grid grid-cols-3 gap-3">
 
-            <p className="text-gray-500 text-xs">
-              Get access to members-only discounts and promotions.
-            </p>
+            <div className="rounded-md bg-white/[0.06] border border-white/10 p-3">
+              <div className="w-8 h-8 rounded bg-indigo-500/20 flex items-center justify-center mb-3">
+                <User className="w-4 h-4 text-indigo-400" />
+              </div>
+              <p className="text-xs text-slate-400">Customers</p>
+              <p className="text-sm font-bold mt-1">Manage</p>
+              <p className="text-[10px] text-slate-500 mt-1">Customer profiles</p>
+            </div>
+
+            <div className="rounded-md bg-white/[0.06] border border-white/10 p-3">
+              <div className="w-8 h-8 rounded bg-emerald-500/20 flex items-center justify-center mb-3">
+                <CheckCircle className="w-4 h-4 text-emerald-400" />
+              </div>
+              <p className="text-xs text-slate-400">Rewards</p>
+              <p className="text-sm font-bold mt-1">Reward</p>
+              <p className="text-[10px] text-slate-500 mt-1">Reward programs</p>
+            </div>
+
+            <div className="rounded-md bg-white/[0.06] border border-white/10 p-3">
+              <div className="w-8 h-8 rounded bg-cyan-500/20 flex items-center justify-center mb-3">
+                <Puzzle className="w-4 h-4 text-cyan-400" />
+              </div>
+              <p className="text-xs text-slate-400">Engagement</p>
+              <p className="text-sm font-bold mt-1">Connect</p>
+              <p className="text-[10px] text-slate-500 mt-1">Customer retention</p>
+            </div>
+
           </div>
+
+          {/* Feature Overview */}
+          <div className="mt-5 rounded-md bg-gradient-to-r from-indigo-500/15 to-blue-500/10 border border-indigo-400/20 p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-semibold text-white">Grow with Loyalty</p>
+                <p className="text-xs text-slate-400 mt-1">
+                  Everything your business needs in one place.
+                </p>
+              </div>
+              <div className="w-10 h-10 rounded bg-indigo-500/20 flex items-center justify-center">
+                <Store className="w-5 h-5 text-indigo-400" />
+              </div>
+            </div>
+
+            <div className="mt-4 flex gap-1.5">
+              <div className="h-1.5 flex-1 rounded-full bg-indigo-400" />
+              <div className="h-1.5 flex-1 rounded-full bg-blue-400" />
+              <div className="h-1.5 flex-1 rounded-full bg-cyan-400" />
+              <div className="h-1.5 flex-1 rounded-full bg-slate-700" />
+            </div>
+          </div>
+
         </div>
 
-        <div className="flex items-center gap-4 p-3 bg-white border rounded-xl shadow-sm">
-          <div className="w-14 h-12 rounded-xl bg-green-100 flex items-center justify-center text-xl">
-            🛡️
+        {/* Feature Highlights */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-5 mt-9">
+
+          <div className="flex items-start gap-3">
+            <div className="w-9 h-9 shrink-0 rounded bg-indigo-500/15 flex items-center justify-center">
+              <User className="w-4 h-4 text-indigo-400" />
+            </div>
+            <div>
+              <h4 className="text-sm font-semibold">Customer Management</h4>
+              <p className="text-xs text-slate-400 mt-1">Understand and manage customer relationships.</p>
+            </div>
           </div>
 
-          <div>
-            <h3 className="font-bold text-md text-slate-900">
-              TRACK & MANAGE
-            </h3>
-
-            <p className="text-gray-500 text-xs">
-              Easily track your points balance and rewards.
-            </p>
+          <div className="flex items-start gap-3">
+            <div className="w-9 h-9 shrink-0 rounded bg-emerald-500/15 flex items-center justify-center">
+              <CheckCircle className="w-4 h-4 text-emerald-400" />
+            </div>
+            <div>
+              <h4 className="text-sm font-semibold">Reward Programs</h4>
+              <p className="text-xs text-slate-400 mt-1">Encourage repeat purchases with rewards.</p>
+            </div>
           </div>
+
+          <div className="flex items-start gap-3">
+            <div className="w-9 h-9 shrink-0 rounded bg-cyan-500/15 flex items-center justify-center">
+              <Puzzle className="w-4 h-4 text-cyan-400" />
+            </div>
+            <div>
+              <h4 className="text-sm font-semibold">Business Tools</h4>
+              <p className="text-xs text-slate-400 mt-1">Bring your loyalty activities together.</p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3">
+            <div className="w-9 h-9 shrink-0 rounded bg-violet-500/15 flex items-center justify-center">
+              <Lock className="w-4 h-4 text-violet-400" />
+            </div>
+            <div>
+              <h4 className="text-sm font-semibold">Secure Platform</h4>
+              <p className="text-xs text-slate-400 mt-1">A secure experience for your business.</p>
+            </div>
+          </div>
+
         </div>
-
       </div>
 
       {/* Footer */}
-      <div className="mt-10 bg-slate-50 rounded-xl top-8 left-8 flex items-center gap-3 p-4 w-full max-w-md border">
-          <p className="text-gray-500 text-sm mt-1">
-            • Secure • Reliable • Built for Seamless Loyalty Experiences
-          </p>
+      <div className="relative z-10 border-t border-white/10 pt-6 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs text-slate-500">
+          © {new Date().getFullYear()} Loyalty Platform. All rights reserved.
+        </p>
+        <div className="flex items-center gap-2 text-xs text-slate-400">
+          <Lock className="w-3.5 h-3.5 text-emerald-400" />
+          Secure Business Registration
+        </div>
       </div>
 
     </div>
+
     
 
     {/* RIGHT SIDE: Your Form */}
@@ -1126,7 +1152,7 @@ function Shopkeeper() {
         <h2 className="text-2xl font-extrabold text-slate-900 text-center mb-1 sm:mb-2">
           {t("shopkeeper.title")}
         </h2>
-        <p className="text-center text-gray-500 text-sm sm:text-base mb-5 sm:mb-6">
+        <p className="text-center text-gray-500 text-xs mb-5 sm:mb-6">
           {t("shopkeeper.step")} {step} {t("shopkeeper.of")} 2
         </p>
         
@@ -1140,7 +1166,7 @@ function Shopkeeper() {
         </div>
         
         {error && (
-          <div className="flex items-center p-3 mb-5 sm:mb-6 text-sm sm:text-base text-red-800 rounded bg-red-50 border border-red-200" role="alert">
+          <div className="flex items-center p-3 mb-5 sm:mb-6 text-sm text-red-800 rounded-md bg-red-50 border border-red-200" role="alert">
             <FaInfoCircle className="flex-shrink-0 inline w-4 h-4 sm:w-5 sm:h-5 mr-2" />
             <span className="font-medium">{error}</span>
           </div>
@@ -1148,8 +1174,8 @@ function Shopkeeper() {
 
         {successMessage && (
           <div
-            className="flex items-center p-3 mb-5 sm:mb-6 text-sm sm:text-base
-                      text-green-800 rounded bg-green-50 border border-green-200"
+            className="flex items-center p-3 mb-5 sm:mb-6 text-sm
+                      text-green-800 rounded-md bg-green-50 border border-green-200"
           >
             <CheckCircle className="flex-shrink-0 w-5 h-5 mr-2" />
             <span className="font-medium">
@@ -1164,12 +1190,12 @@ function Shopkeeper() {
               <FlatInput label={t("shopkeeper.shopName")} name="shopName" value={formData.shopName} onChange={handleChange} Icon={Store} />
 
               <div className="flex flex-col space-y-1">
-                <label className="text-sm sm:text-base font-semibold text-gray-700 ml-1">{t("shopkeeper.personalPhone")}</label>
+                <label className="text-xs font-semibold text-gray-700 ml-1">{t("shopkeeper.personalPhone")}</label>
                 <div className="relative">
-                  <div className={`flex items-center w-full h-10 bg-white border rounded transition-all duration-200 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-200 ${
+                  <div className={`flex items-center w-full h-10 bg-white border rounded-md transition-all duration-200 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-200 ${
                     formData.phone && formData.phone.length !== 10 ? 'border-red-300' : 'border-slate-300'
                   }`}>
-                    <Smartphone className="flex-shrink-0 ml-3 sm:ml-4 h-5 w-5 text-gray-400" />
+                    <Smartphone className="flex-shrink-0 ml-3 sm:ml-4 h-4 w-4 text-gray-400" />
                     <input
                       type="text"
                       inputMode="numeric"
@@ -1177,7 +1203,7 @@ function Shopkeeper() {
                       onChange={handlePhoneChange('phone')}
                       placeholder={t("shopkeeper.phonePlaceholder")}
                       maxLength={10}
-                      className="w-full h-full text-base sm:text-lg text-gray-900 bg-transparent px-3 outline-none"
+                      className="w-full h-full text-sm text-gray-900 bg-transparent px-3 outline-none"
                       required
                     />
                   </div>
@@ -1189,12 +1215,12 @@ function Shopkeeper() {
 
               {/* <FlatInput label={t("shopkeeper.personalEmail")} name="email" type="email" value={formData.email} onChange={handleChange} Icon={Mail} /> */}
               <div className="flex flex-col space-y-1">
-                <label className="text-sm sm:text-base font-semibold text-gray-700 ml-1 flex items-center gap-2">
+                <label className="text-xs font-semibold text-gray-700 ml-1 flex items-center gap-2">
                   {t("shopkeeper.personalEmail")}
                   <div className="relative group">
                     <FaInfoCircle className="text-gray-500 cursor-pointer w-4 h-4" />
                     <div className="absolute left-6 top-1/2 -translate-y-1/2 w-64
-                                    bg-gray-900 text-white text-xs px-3 py-2 rounded-lg
+                                    bg-gray-900 text-white text-xs px-3 py-2 rounded-md
                                     opacity-0 invisible group-hover:opacity-100 group-hover:visible
                                     transition-all duration-200 z-50">
                       {t("shopkeeper.personalEmailTooltip")}
@@ -1202,33 +1228,18 @@ function Shopkeeper() {
                   </div>
                 </label>
 
-                <div className="flex items-center w-full h-10 bg-white border border-slate-300 rounded">
-                  <Mail className="ml-3 h-5 w-5 text-gray-400" />
+                <div className="flex items-center w-full h-10 bg-white border border-slate-300 rounded-md">
+                  <Mail className="ml-3 h-4 w-4 text-gray-400" />
                   <input
                     type="email"
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full h-full px-3 outline-none"
+                    className="w-full h-full px-3 outline-none text-sm text-gray-900"
                     required
                   />
                 </div>
               </div>
-
-              {/* <FlatInput label={t("shopkeeper.city")} name="city" value={formData.city} onChange={handleChange} Icon={MapPin} /> */}
-              
-              {/* <CountrySelect
-                label={t("shopkeeper.country")}
-                name="country"
-                value={formData.country}
-                onChange={handleChange}
-              /> */}
-              {/* <CountrySelect
-                label={t("shopkeeper.country")}
-                name="country"
-                value={formData.country}
-                onChange={(value) => setFormData(prev => ({ ...prev, country: value }))}
-              /> */}
             </>
           )}
 
@@ -1237,34 +1248,29 @@ function Shopkeeper() {
               <FlatInput label={t("shopkeeper.companyName")} name="companyName" value={formData.companyName} onChange={handleChange} Icon={Building2} />
               
               <div className="flex flex-col space-y-1">
-                <label htmlFor="companyEmail" className="text-sm sm:text-base font-semibold text-gray-700 ml-1">
+                <label htmlFor="companyEmail" className="text-xs font-semibold text-gray-700 ml-1">
                   {t("shopkeeper.companyEmail")}
                 </label>
                 <div className="relative">
-                  <div className="flex items-center w-full h-10 bg-white border border-slate-300 rounded transition-all duration-200 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-200">
-                    <Mail className="flex-shrink-0 ml-3 sm:ml-4 h-5 w-5 text-gray-400" />
+                  <div className="flex items-center w-full h-10 bg-white border border-slate-300 rounded-md transition-all duration-200 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-200">
+                    <Mail className="flex-shrink-0 ml-3 sm:ml-4 h-4 w-4 text-gray-400" />
                     <input
                       type="email"
                       name="companyEmail"
                       id="companyEmail"
                       value={formData.companyEmail}
                       onChange={handleChange}
-                      className="w-full h-full text-base sm:text-lg text-gray-900 bg-transparent px-3 outline-none pr-28 sm:pr-32"
+                      className="w-full h-full text-sm text-gray-900 bg-transparent px-3 outline-none pr-28 sm:pr-32"
                       required
                     />
                   </div>
-                  {/* <div className="absolute right-1 sm:right-1 top-1/2 -translate-y-1/2 group">
-                    <FaInfoCircle className="text-gray-500 cursor-pointer w-4 h-4 sm:w-5 sm:h-5" />
-                    <div className="absolute right-0 top-full mb-1 w-60 sm:w-70 text-xs sm:text-sm text-white bg-black/80 px-3 py-2 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10 pointer-events-none">
-                      {t("shopkeeper.companyEmailTooltip")}
-                    </div>
-                  </div> */}
+
                   <div className="absolute right-1 top-1/2 -translate-y-1/2 group z-50">
-                    <FaInfoCircle className="text-gray-500 cursor-pointer w-5 h-5" />
+                    <FaInfoCircle className="text-gray-500 cursor-pointer w-4 h-4" />
 
                     <div className="absolute right-7 top-1/2 -translate-y-1/2 w-72
                                     bg-gray-900 text-white text-xs
-                                    px-3 py-2 rounded-lg shadow-lg
+                                    px-3 py-2 rounded-md shadow-lg
                                     opacity-0 invisible
                                     group-hover:opacity-100 group-hover:visible
                                     transition-all duration-200">
@@ -1287,12 +1293,12 @@ function Shopkeeper() {
               </div>
 
               <div className="flex flex-col space-y-1">
-                <label className="text-sm sm:text-base font-semibold text-gray-700 ml-1">{t("shopkeeper.companyPhone")}</label>
+                <label className="text-xs font-semibold text-gray-700 ml-1">{t("shopkeeper.companyPhone")}</label>
                 <div className="relative">
-                  <div className={`flex items-center w-full h-10 bg-white border rounded transition-all duration-200 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-200 ${
+                  <div className={`flex items-center w-full h-10 bg-white border rounded-md transition-all duration-200 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-200 ${
                     formData.companyPhone && formData.companyPhone.length !== 10 ? 'border-red-300' : 'border-slate-300'
                   }`}>
-                    <Smartphone className="flex-shrink-0 ml-3 sm:ml-4 h-5 w-5 text-gray-400" />
+                    <Smartphone className="flex-shrink-0 ml-3 sm:ml-4 h-4 w-4 text-gray-400" />
                     <input
                       type="text"
                       inputMode="numeric"
@@ -1300,7 +1306,7 @@ function Shopkeeper() {
                       onChange={handlePhoneChange('companyPhone')}
                       placeholder={t("shopkeeper.phonePlaceholder")}
                       maxLength={10}
-                      className="w-full h-full text-base sm:text-lg text-gray-900 bg-transparent px-3 outline-none"
+                      className="w-full h-full text-sm text-gray-900 bg-transparent px-3 outline-none"
                       required
                     />
                   </div>
@@ -1314,11 +1320,16 @@ function Shopkeeper() {
 
               <div className="flex flex-col space-y-1">
 
-                <label className="text-sm font-semibold text-gray-700 ml-1">
+                <label className="text-xs font-semibold text-gray-700 ml-1">
                   {t("shopkeeper.country")}
                 </label>
 
                 <Select
+                  classNames={{
+                    control: () =>
+                      "min-h-[40px] !rounded-md border border-slate-300 hover:!border-blue-500",
+                    menu: () => "!rounded-md overflow-hidden",
+                  }}
                   options={countries}
 
                   value={countries.find(
@@ -1350,11 +1361,16 @@ function Shopkeeper() {
 
               <div className="flex flex-col space-y-1">
 
-                <label className="text-sm font-semibold text-gray-700 ml-1">
+                <label className="text-xs font-semibold text-gray-700 ml-1">
                   {t("shopkeeper.state")}
                 </label>
 
                 <Select
+                  classNames={{
+                    control: () =>
+                      "min-h-[40px] !rounded-md border border-slate-300 hover:!border-blue-500",
+                    menu: () => "!rounded-md overflow-hidden",
+                  }}
                   options={states}
 
                   value={states.find(
@@ -1387,11 +1403,16 @@ function Shopkeeper() {
               
               <div className="flex flex-col space-y-1">
 
-                <label className="text-sm font-semibold text-gray-700 ml-1">
+                <label className="text-xs font-semibold text-gray-700 ml-1">
                   {t("shopkeeper.city")}
                 </label>
 
                 <Select
+                  classNames={{
+                    control: () =>
+                      "min-h-[40px] !rounded-md border border-slate-300 hover:!border-blue-500",
+                    menu: () => "!rounded-md overflow-hidden",
+                  }}
                   options={cities}
 
                   value={cities.find(
@@ -1420,11 +1441,16 @@ function Shopkeeper() {
 
               <div className="flex flex-col space-y-1">
 
-                <label className="text-sm font-semibold text-gray-700 ml-1">
+                <label className="text-xs font-semibold text-gray-700 ml-1">
                   {t("shopkeeper.zipcode")}
                 </label>
 
                 <Select
+                  classNames={{
+                    control: () =>
+                      "min-h-[40px] !rounded-md border border-slate-300 hover:!border-blue-500",
+                    menu: () => "!rounded-md overflow-hidden",
+                  }}
                   options={zipcodes}
 
                   value={zipcodes.find(
@@ -1487,13 +1513,13 @@ function Shopkeeper() {
                   <FlatInput label={t("shopkeeper.enterCaptcha")} name="captchaInput" value={formData.captchaInput} onChange={handleChange} Icon={Puzzle} />
                 </div>
                 <div className="flex items-center gap-3 w-full sm:w-auto justify-center sm:justify-end">
-                  <div className="flex-shrink-0 w-28 sm:w-32 h-10 bg-gray-100 border border-slate-200 rounded-xl overflow-hidden flex items-center justify-center">
+                  <div className="flex-shrink-0 w-28 sm:w-32 h-10 bg-gray-100 border border-slate-200 rounded-md overflow-hidden flex items-center justify-center">
                     <canvas ref={captchaCanvasRef} width={120} height={40} className="w-full h-full" />
                   </div>
                   <button 
                     type="button" 
                     onClick={generateCaptcha} 
-                    className="flex-shrink-0 w-10 h-10 bg-gray-200 rounded-full text-gray-600 hover:bg-gray-300 transition-colors flex items-center justify-center shadow-sm"
+                    className="flex-shrink-0 w-8 h-8 rounded text-gray-600 hover:bg-gray-300 transition-colors flex items-center justify-center shadow-sm"
                     aria-label="Refresh CAPTCHA"
                   >
                     <RefreshCw className="h-5 w-5 sm:h-6 sm:w-6" />
@@ -1507,7 +1533,7 @@ function Shopkeeper() {
                 whileTap="tap"
                 type="submit"
                 disabled={loading}
-                className={`w-full bg-slate-900 text-white font-bold py-2 rounded-full shadow-sm transition-all duration-300 text-md
+                className={`w-full bg-slate-900 text-white font-bold py-2.5 rounded-full shadow-sm transition-all duration-300 text-xs
                 ${loading ? "opacity-60 cursor-not-allowed" : "hover:bg-blue-600 active:scale-[0.99]"}`}
               >
                 {loading ? (
@@ -1525,7 +1551,7 @@ function Shopkeeper() {
         </form>
 
         {/* Navigation Buttons */}
-        <div className="mt-6 sm:mt-10 space-y-3 sm:space-y-4">
+        <div className="mt-6 sm:mt-6 space-y-3 sm:space-y-4">
           {step < 2 && (
             <motion.button
               variants={buttonVariants}
@@ -1535,7 +1561,7 @@ function Shopkeeper() {
               onClick={nextStep}
               // disabled={step === 2 && !isEmailVerified}
               disabled={!isEmailVerified}
-              className={`w-full py-2 bg-slate-900 text-white font-semibold rounded-full shadow-sm transition-all duration-300 text-base
+              className={`w-full py-2.5 bg-slate-900 text-white font-semibold rounded-full shadow-sm transition-all duration-300 text-xs
               ${(!isEmailVerified) ? "opacity-60 cursor-not-allowed" : "hover:bg-blue-600 active:scale-[0.99]"}
               `}
             >
@@ -1549,14 +1575,14 @@ function Shopkeeper() {
               type="button"
               // onClick={() => { setStep((p) => p - 1); if (step === 2) setIsEmailVerified(false); }}
               onClick={() => setStep((p) => p - 1)}
-              className="w-full py-2 bg-gray-200 hover:bg-gray-300 active:scale-[0.99] text-gray-700 font-semibold rounded-full transition-all duration-300 text-base"
+              className="w-full py-2 bg-gray-200 hover:bg-gray-300 active:scale-[0.99] text-gray-700 font-semibold rounded-full transition-all duration-300 text-xs"
             >
               {t("shopkeeper.back")}
             </button>
           )}
         </div>
         
-        <div className="text-center mt-6 sm:mt-8 text-sm sm:text-base">
+        <div className="text-center mt-6 text-xs">
           <span className="text-gray-500">{t("shopkeeper.alreadyHaveAccount")} </span>
           <button 
             onClick={() => navigate("/signin")} 
