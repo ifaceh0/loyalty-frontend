@@ -903,40 +903,128 @@
   },
 
   "customerLookup": {
+    "header": {
+      "title": "Interacción con clientes",
+      "subtitle": "Administra búsquedas de clientes, transacciones de fidelidad e invitaciones."
+    },
+    "nav": {
+      "goToReferral": "Ir a Referidos",
+      "goToCoupon": "Ir a Cupones"
+    },
+    "interaction": {
+      "title": "Interacción con el cliente",
+      "subtitle": "Escanea el código del cliente, busca perfiles existentes o invita a un nuevo cliente."
+    },
+    "workflow": {
+      "heading": "Cómo funcionan las transacciones de clientes",
+      "subheading": "Sigue estos pasos en caja para localizar a un cliente y registrar puntos de fidelidad.",
+      "step1Title": "Identificar al cliente",
+      "step1Desc": "Escanea un código QR del cliente o búscalo usando su número de teléfono o correo electrónico registrado.",
+      "step2Title": "Verificar al cliente",
+      "step2Desc": "Se verifican la identidad del cliente, su asociación con la tienda y su saldo actual de puntos.",
+      "step3Title": "Ingresar el monto de compra",
+      "step3Desc": "Ingresa el monto de la compra y revisa la elegibilidad de recompensas o la vista previa de la transacción.",
+      "step4Title": "Confirmar la transacción",
+      "step4Desc": "Confirma la transacción para registrar los puntos ganados o recompensas canjeadas y actualizar el saldo.",
+      "systemNote": "Los perfiles de clientes, el estado de asociación, la elegibilidad de recompensas y los saldos de puntos se obtienen directamente del sistema de fidelidad conectado."
+    },
     "shopName": "Nombre de la Tienda",
     "defaultShopName": "Nombre de la Tienda",
     "statusActive": "Sesión activa",
     "currentlyManaging": "Gestionando actualmente",
     "recommended": "Recomendado",
     "cards": {
-      "quickScan": { "title": "Escaneo Rápido", "desc": "Usa la cámara para identificar al instante.", "button": "Abrir Escáner" },
-      "phone": { "title": "Número de Teléfono", "placeholder": "Ingresa número móvil de 10 dígitos", "error": "Debe tener exactamente 10 dígitos", "note": "Debe ser un número válido de 10 dígitos.", "button": "Buscar" },
-      "email": { "title": "Correo Electrónico", "placeholder": "Ingresa dirección de correo", "note": "Buscar por correo registrado.", "button": "Buscar" },
-      "invite": { "title": "Invitar Nuevo Cliente", "placeholder": "Correo del cliente", "button": "Enviar Invitación", "note": "Correo de bienvenida con enlace de registro." }
+      "quickScan": {
+        "title": "Escaneo Rápido",
+        "desc": "Usa la cámara para identificar al instante.",
+        "button": "Abrir Escáner"
+      },
+      "phone": {
+        "title": "Número de Teléfono",
+        "placeholder": "Ingresa número móvil de 10 dígitos",
+        "error": "Debe tener exactamente 10 dígitos",
+        "note": "Debe ser un número válido de 10 dígitos.",
+        "button": "Buscar"
+      },
+      "email": {
+        "title": "Correo Electrónico",
+        "placeholder": "Ingresa dirección de correo",
+        "note": "Buscar por correo registrado.",
+        "button": "Buscar"
+      },
+      "invite": {
+        "title": "Invitar Nuevo Cliente",
+        "placeholder": "Correo del cliente",
+        "button": "Enviar Invitación",
+        "note": "Correo de bienvenida con enlace de registro."
+      }
     },
-    "transaction": { "title": "Compra con Lealtad", "details": "Detalles de la Transacción" },
-    "customer": { "info": "Información del Cliente", "name": "Nombre", "id": "ID", "shop": "Tienda", "email": "Correo", "phone": "Teléfono" },
-    "points": { "title": "Puntos de Lealtad", "available": "Puntos Disponibles", "updateNote": "Los puntos se actualizan al confirmar la compra." },
-    "purchase": { "enterAmount": "Ingresa el Monto Total de la Compra ({{currency}})" },
+    "transaction": {
+      "title": "Compra con Lealtad",
+      "details": "Detalles de la Transacción",
+      "activeBadge": "Transacción activa",
+      "subtitle": "Revisa los datos del cliente y registra una compra."
+    },
+    "customer": {
+      "info": "Información del Cliente",
+      "name": "Nombre",
+      "id": "ID",
+      "shop": "Tienda",
+      "email": "Correo",
+      "phone": "Teléfono",
+      "associatedStatus": "Cliente asociado",
+      "unassociatedStatus": "Nueva asociación"
+    },
+    "newCustomerTitle": "Aviso de cliente nuevo",
+    "points": {
+      "title": "Puntos de Lealtad",
+      "available": "Puntos Disponibles",
+      "updateNote": "Los puntos se actualizan al confirmar la compra.",
+      "verifiedLabel": "Saldo verificado"
+    },
+    "purchase": {
+      "enterAmount": "Ingresa el Monto Total de la Compra ({{currency}})",
+      "sectionTitle": "Registrar compra"
+    },
     "newCustomerNote": "¡Nuevo cliente! El perfil se creará automáticamente.",
-    "guidance": { "enterAmount": "¡Cliente encontrado! Ingresa el monto de la compra." },
+    "guidance": {
+      "enterAmount": "¡Cliente encontrado! Ingresa el monto de la compra."
+    },
+    "claim": {
+      "eligibleTitle": "¡Recompensa de Hito Disponible!",
+      "eligibleText": "Reclama una recompensa de <span class=\"text-3xl font-extrabold text-green-600\">{{currency}}{{amount}}</span>.",
+      "minSpend": "Compra al menos <span class=\"font-bold text-blue-700\">{{currency}}{{amount}}</span> para calificar.",
+      "yesProceed": "Sí, Proceder a Reclamar",
+      "noPointsOnly": "No, Solo Ganar Puntos",
+      "confirmationTitle": "¿Estás seguro?",
+      "confirmText": "¿Reclamar la recompensa de {{currency}}{{amount}}?",
+      "yesClaim": "Sí, Reclamar",
+      "noCancel": "No, Cancelar",
+      "badge": "Recompensa disponible",
+      "rewardSelected": "Canje de recompensa activado"
+    },
     "buttons": {
-      "close": "Cerrar", "search": "Buscar", "searching": "Buscando...", "sending": "Enviando...", "processing": "PROCESANDO...",
-      "submitPreview": "Registrar Compra y Previsualizar Puntos", "searchAnother": "Buscar Otro Cliente", "done": "Listo", "closeRestart": "Cerrar y Reiniciar", "cancel": "Cancelar"
+      "close": "Cerrar",
+      "search": "Buscar",
+      "searching": "Buscando...",
+      "sending": "Enviando...",
+      "processing": "PROCESANDO...",
+      "submitPreview": "Registrar Compra y Previsualizar Puntos",
+      "searchAnother": "Buscar Otro Cliente",
+      "done": "Listo",
+      "closeRestart": "Cerrar y Reiniciar",
+      "cancel": "Cancelar"
     },
     "success": {
       "processedTitle": "¡COMPRA PROCESADA!",
       "claimedMessage": "Compra neta: {{currency}}{{net}}. \nDescuento de {{currency}}{{claimed}} aplicado. \nPuntos ganados: {{points}}. \nNuevo saldo Puntos: {{balance}}.",
       "normalMessage": "Compra neta: {{currency}}{{amount}}. \nPuntos Ganados: {{points}}{{signupBonusText}}. \nNuevo saldo Puntos: {{balance}}.",
-      "signupBonusText": " + Bono de registro: {{signupBonus}}"
+      "signupBonusText": " + Bono de registro: {{signupBonus}}",
+      "badge": "Transacción confirmada"
     },
-    "error": { "title": "Operación Fallida", "generic": "Ocurrió un error." },
-    "claim": {
-      "eligibleTitle": "¡Recompensa de Hito Disponible!",
-      "eligibleText": "Reclama una recompensa de <span class=\"text-3xl font-extrabold text-green-600\">{{currency}}{{amount}}</span>.",
-      "minSpend": "Compra al menos <span class=\"font-bold text-blue-700\">{{currency}}{{amount}}</span> para calificar.",
-      "yesProceed": "Sí, Proceder a Reclamar", "noPointsOnly": "No, Solo Ganar Puntos",
-      "confirmationTitle": "¿Estás seguro?", "confirmText": "¿Reclamar la recompensa de {{currency}}{{amount}}?", "yesClaim": "Sí, Reclamar", "noCancel": "No, Cancelar"
+    "error": {
+      "title": "Operación Fallida",
+      "generic": "Ocurrió un error."
     },
     "preview": {
       "title": "Confirmar Compra",
@@ -944,9 +1032,11 @@
       "points": "Puntos Ganados: <span class=\"font-bold text-cyan-600\">{{points}}</span>",
       "claimed": "Recompensa Reclamada: <span class=\"font-bold text-green-600\">{{currency}}{{amount}}</span>",
       "signupBonus": "Bono de Registro: <span class=\"font-bold text-green-600\">{{bonus}}</span>",
-      "process": "Procesar Compra"
+      "process": "Procesar Compra",
+      "subtitle": "Revisa los montos y los puntos de fidelidad antes de confirmar."
     },
     "checkingEligibility": "Verificando recompensa elegible...",
+    "checkingEligibilitySubtext": "Verificando recompensas de fidelidad disponibles para este cliente.",
     "na": "N/A",
     "alerts": {
       "phone10Digits": "Por favor ingresa exactamente 10 dígitos (sin código de país o +)",
@@ -1169,22 +1259,52 @@
 
   "qrScanner": {
     "title": "Procesador QR de Lealtad",
+    "header": {
+      "title": "Escanear código QR del cliente",
+      "subtitle": "Coloca el código QR de fidelidad del cliente dentro del área de escaneo para obtener su perfil."
+    },
+    "status": {
+      "active": "Escáner activo",
+      "initializing": "Iniciando",
+      "verified": "Cliente verificado"
+    },
     "buttons": {
-      "close": "Cerrar Escáner",
+      "close": "Cerrar",
       "processing": "PROCESANDO...",
       "submitPreview": "Registrar Compra y Previsualizar Puntos",
       "scanNext": "Escanear Siguiente Cliente",
       "done": "Listo",
       "closeRestart": "Cerrar y Reiniciar Escaneo",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "switchCamera": "Cambiar cámara"
     },
     "guidance": {
       "scanning": "Enfoca el código QR dentro del marco para escanear.",
       "enterAmount": "¡Cliente escaneado! Ingresa el monto de la compra."
     },
     "scanningInstruction": "Sostén el código QR del cliente firmemente frente a la cámara",
+    "camera": {
+      "panelTitle": "Vista previa de cámara",
+      "shortHint": "Mantén el código QR estable dentro del marco para una verificación automática."
+    },
+    "guide": {
+      "heading": "Cómo escanear",
+      "subheading": "Sigue estos pasos para escanear un código QR de fidelidad del cliente.",
+      "step1Title": "Permitir acceso a la cámara",
+      "step1Desc": "Habilita los permisos de la cámara para comenzar a escanear.",
+      "step2Title": "Posicionar el código QR",
+      "step2Desc": "Coloca el código QR del cliente dentro del marco de escaneo.",
+      "step3Title": "Verificar al cliente",
+      "step3Desc": "Los datos del cliente y su saldo de puntos se obtendrán automáticamente tras un escaneo exitoso."
+    },
+    "privacy": {
+      "title": "Privacidad y seguridad",
+      "description": "El escaneo con cámara se utiliza únicamente para identificar clientes y procesar transacciones de fidelidad dentro del sistema de fidelidad conectado."
+    },
     "transaction": {
-      "details": "Detalles de la Transacción"
+      "title": "Compra con Lealtad",
+      "details": "Detalles de la Transacción",
+      "subtitle": "Revisa los datos del cliente y registra una compra de fidelidad."
     },
     "customer": {
       "info": "Información del Cliente",
@@ -1192,23 +1312,29 @@
       "id": "ID",
       "shop": "Tienda",
       "email": "Correo",
-      "phone": "Teléfono"
+      "phone": "Teléfono",
+      "associatedStatus": "Cliente asociado",
+      "unassociatedStatus": "Nueva asociación"
     },
     "points": {
       "title": "Puntos de Lealtad",
       "available": "Puntos Ganados",
-      "updateNote": "Los puntos se actualizan al confirmar la compra."
+      "updateNote": "El saldo de puntos refleja los puntos verificados en la cuenta de fidelidad.",
+      "verifiedLabel": "Saldo verificado"
     },
     "purchase": {
-      "enterAmount": "Ingresa el Monto Total de la Compra ({{currency}})"
+      "enterAmount": "Ingresa el Monto Total de la Compra ({{currency}})",
+      "sectionTitle": "Registrar compra"
     },
+    "newCustomerTitle": "Aviso de cliente nuevo",
     "newCustomerNote": "¡Nuevo cliente detectado! Esta compra creará automáticamente su perfil de lealtad y lo conectará a {{shopName}}.",
     "na": "N/A",
     "success": {
       "title": "¡COMPRA PROCESADA!",
       "claimed": "Descuento de {{currency}}{{claimed}} aplicado. Compra neta: {{currency}}{{net}}. Puntos ganados: {{points}}. Nuevo saldo: {{balance}}.",
       "normal": "Compra de {{currency}}{{amount}}. Puntos Ganados: {{points}}{{signupBonusText}}. Nuevo saldo: {{balance}}.",
-      "signupBonusText": " + Bono de registro: {{bonus}}"
+      "signupBonusText": " + Bono de registro: {{bonus}}",
+      "badge": "Transacción confirmada"
     },
     "error": {
       "title": "Operación Fallida",
@@ -1226,7 +1352,10 @@
       "calculationFailed": "No se pudieron calcular los puntos.",
       "processFailed": "No se pudo procesar la compra.",
       "invalidPreview": "Datos de previsualización inválidos. Por favor reintenta.",
-      "confirmFailed": "No se pudo confirmar la compra."
+      "confirmFailed": "No se pudo confirmar la compra.",
+      "permissionBlockedDetail": "El permiso de la cámara está bloqueado.\n\nHabilítalo:\n\nChrome → Configuración → Configuración de sitios → Cámara → Permitir",
+      "switchFailed": "No se pudo cambiar de cámara. Inténtalo de nuevo.",
+      "cameraInUse": "No se puede acceder a esta cámara. Puede estar en uso o sin permiso."
     },
     "validation": {
       "amountPositive": "Por favor ingresa un monto válido (mayor a {{currency}}0).",
@@ -1241,7 +1370,9 @@
       "confirmTitle": "¿Estás seguro?",
       "confirmText": "¿Deseas reclamar la recompensa de <strong>{{currency}}{{amount}}</strong>?",
       "yesClaim": "Sí, Reclamar",
-      "noCancel": "No, Cancelar"
+      "noCancel": "No, Cancelar",
+      "badge": "Recompensa disponible",
+      "rewardSelected": "Canje de recompensa activado"
     },
     "preview": {
       "title": "Confirmar Compra",
@@ -1249,7 +1380,8 @@
       "points": "Puntos Ganados Después de la compra: <span class=\"font-bold text-cyan-600\">{{points}}</span>",
       "claimed": "Recompensa Reclamada: <span class=\"font-bold text-green-600\">{{currency}}{{amount}}</span>",
       "signupBonus": "Bono de Registro: <span class=\"font-bold text-green-600\">{{bonus}}</span>",
-      "process": "Procesar Compra"
+      "process": "Procesar Compra",
+      "subtitle": "Revisa los montos y los puntos de fidelidad antes de confirmar."
     },
     "checkingEligibility": "Verificando recompensa elegible..."
   },
@@ -1271,6 +1403,7 @@
       "profile": "Mi Perfil",
       "transactions": "Transacciones",
       "RegisteredShops": "Tiendas Registradas",
+      "exploreShops": "Explorar Tiendas",
       "contactUs": "Contáctanos"
     }
   },

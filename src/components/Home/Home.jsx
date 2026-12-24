@@ -1,38 +1,32 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import CountUp from 'react-countup';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import LoyaltyShowcase from './LoyaltyShowcase';
-
-
 import {
   Globe,
+  ChevronLeft,
   ChevronRight,
   Users,
   Store,
-  DollarSign,
   Gift,
-  Star,
-  ArrowRight,
   CheckCircle,
   Sparkles,
-  Zap,
-  Heart,
+  ArrowRight,
   Coffee,
   ShoppingBag,
   Utensils,
   Car,
+  Heart,
   Gamepad2,
   Smartphone,
   Bell,
   TrendingUp,
-  Award,
-  UserPlus,
-  Calendar,
   MapPin,
-  Banknote,
+  RefreshCw,
+  ShieldCheck,
 } from 'lucide-react';
+import LoyaltyShowcase from './LoyaltyShowcase';
 import { API_BASE_URL } from '../../apiConfig';
 
 import carousel1 from '../../assets/carousel1.jpg';
@@ -43,23 +37,30 @@ import carousel5 from '../../assets/carousel5.jpg';
 
 const heroImages = [carousel1, carousel2, carousel3, carousel4, carousel5];
 
-// Animation variants (unchanged)
-const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.7 } }
+const sectionReveal = {
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
+  },
 };
 
-const staggerContainer = {
+const cardStagger = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.12 }
-  }
+    transition: { staggerChildren: 0.06 },
+  },
 };
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 20, scale: 0.96 },
-  visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.6 } }
+const cardItem = {
+  hidden: { opacity: 0, y: 10 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
+  },
 };
 
 export default function Home() {
@@ -70,205 +71,423 @@ export default function Home() {
   const [stats, setStats] = useState({
     totalUsers: 0,
     totalShops: 0,
-    totalUsaTransactionAmount: 0,
-    totalIndiaTransactionAmount: 0,
+    totalUsa: 0,
+    totalInd: 0,
   });
   const [loading, setLoading] = useState(true);
+  const [statsError, setStatsError] = useState(false);
 
-  useEffect(() => {
-    const fetchSummary = async () => {
-      try {
-        const res = await fetch(`${API_BASE_URL}/api/loyalty_homePage/summary`);
-        const data = await res.json();
-        setStats({
-          totalUsers: data.totalUsers || 0,
-          totalShops: data.totalShops || 0,
-          totalUsa: data.totalUsaTransactionAmount || 0,
-          totalInd: data.totalIndiaTransactionAmount || 0,
-        });
-      } catch (e) { console.error(e); } finally { setLoading(false); }
-    };
-    fetchSummary();
+  const fetchSummary = useCallback(async () => {
+    setLoading(true);
+    setStatsError(false);
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/loyalty_homePage/summary`);
+      if (!res.ok) {
+        throw new Error(`Summary request failed with status ${res.status}`);
+      }
+      const data = await res.json();
+      setStats({
+        totalUsers: data.totalUsers || 0,
+        totalShops: data.totalShops || 0,
+        totalUsa: data.totalUsaTransactionAmount || 0,
+        totalInd: data.totalIndiaTransactionAmount || 0,
+      });
+    } catch (e) {
+      console.error(e);
+      setStatsError(true);
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   useEffect(() => {
-    const timer = setInterval(() => setCurrentIndex(prev => (prev + 1) % heroImages.length), 5000);
+    fetchSummary();
+  }, [fetchSummary]);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % heroImages.length);
+    }, 5000);
     return () => clearInterval(timer);
   }, []);
 
-  const prevSlide = () => setCurrentIndex((prev) => (prev === 0 ? heroImages.length - 1 : prev - 1));
-  const nextSlide = () => setCurrentIndex((prev) => (prev + 1) % heroImages.length);
+  const prevSlide = () =>
+    setCurrentIndex((prev) => (prev === 0 ? heroImages.length - 1 : prev - 1));
+
+  const nextSlide = () =>
+    setCurrentIndex((prev) => (prev + 1) % heroImages.length);
+
+  const howItWorksSteps = [
+    {
+      number: '01',
+      icon: CheckCircle,
+      title: t('home.howItWorks.steps.0.title'),
+      desc: t('home.howItWorks.steps.0.desc'),
+      iconWrap: 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/15',
+    },
+    {
+      number: '02',
+      icon: Store,
+      title: t('home.howItWorks.steps.1.title'),
+      desc: t('home.howItWorks.steps.1.desc'),
+      iconWrap: 'bg-indigo-50 text-indigo-700 ring-1 ring-inset ring-indigo-600/15',
+    },
+    {
+      number: '03',
+      icon: Gift,
+      title: t('home.howItWorks.steps.2.title'),
+      desc: t('home.howItWorks.steps.2.desc'),
+      iconWrap: 'bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-600/15',
+    },
+  ];
+
+  const mobileFeatures = [
+    {
+      icon: Smartphone,
+      title: t('home.mobile.features.0.title'),
+      desc: t('home.mobile.features.0.desc'),
+      iconWrap: 'bg-indigo-50 text-indigo-700 ring-1 ring-inset ring-indigo-600/15',
+    },
+    {
+      icon: Bell,
+      title: t('home.mobile.features.1.title'),
+      desc: t('home.mobile.features.1.desc'),
+      iconWrap: 'bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-600/15',
+    },
+    {
+      icon: MapPin,
+      title: t('home.mobile.features.2.title'),
+      desc: t('home.mobile.features.2.desc'),
+      iconWrap: 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/15',
+    },
+    {
+      icon: TrendingUp,
+      title: t('home.mobile.features.3.title'),
+      desc: t('home.mobile.features.3.desc'),
+      iconWrap: 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/15',
+    },
+  ];
+
+  const storeCategories = [
+    {
+      icon: Coffee,
+      name: t('home.categories.items.0.name'),
+      count: t('home.categories.items.0.count'),
+      iconWrap: 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/15',
+    },
+    {
+      icon: Utensils,
+      name: t('home.categories.items.1.name'),
+      count: t('home.categories.items.1.count'),
+      iconWrap: 'bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-600/15',
+    },
+    {
+      icon: ShoppingBag,
+      name: t('home.categories.items.2.name'),
+      count: t('home.categories.items.2.count'),
+      iconWrap: 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/15',
+    },
+    {
+      icon: Car,
+      name: t('home.categories.items.3.name'),
+      count: t('home.categories.items.3.count'),
+      iconWrap: 'bg-indigo-50 text-indigo-700 ring-1 ring-inset ring-indigo-600/15',
+    },
+    {
+      icon: Heart,
+      name: t('home.categories.items.4.name'),
+      count: t('home.categories.items.4.count'),
+      iconWrap: 'bg-pink-50 text-pink-700 ring-1 ring-inset ring-pink-600/15',
+    },
+    {
+      icon: Gamepad2,
+      name: t('home.categories.items.5.name'),
+      count: t('home.categories.items.5.count'),
+      iconWrap: 'bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-600/15',
+    },
+  ];
 
   return (
-    <div className="bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-700">
-
-      <section className="pt-10 pb-12 px-6">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
-          
-          {/* Main Copy Area */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-            className="lg:col-span-7 p-8 md:p-16 rounded-[1.5rem] bg-slate-100 border border-slate-100 flex flex-col justify-center relative overflow-hidden"
+    <div className="min-h-screen bg-slate-50/80 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+      {/* HERO SECTION */}
+      <section className="pt-8 pb-10 sm:pt-12 sm:pb-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 bg-white rounded-lg border border-slate-200/90 shadow-card p-7 sm:p-10 lg:p-12 flex flex-col justify-between"
           >
-            <div className="absolute -top-24 -left-24 w-64 h-64 bg-blue-100/50 blur-[100px] rounded-full" />
-            
-            <div className="relative z-10">
-              <span className="inline-block px-4 py-1 rounded-full bg-blue-600 text-white text-[10px] font-bold uppercase tracking-widest mb-6">
-                {t("home.hero.badge")}
+            <div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-indigo-50/90 text-indigo-700 border border-indigo-200/75 text-xs font-semibold tracking-wide mb-6">
+                <Sparkles className="w-3.5 h-3.5 text-indigo-600" aria-hidden="true" />
+                <span>{t('home.hero.badge')}</span>
               </span>
-              <h1 className="text-5xl md:text-7xl font-black tracking-tight leading-[1] mb-8 text-slate-900">
-                {t("home.hero.titleLine1")} <br/> 
-                <span className="text-blue-600">{t("home.hero.titleHighlight")}</span>
+
+              <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-[1.1] mb-5">
+                {t('home.hero.titleLine1')}{' '}
+                <span className="block text-indigo-600 mt-1">
+                  {t('home.hero.titleHighlight')}
+                </span>
               </h1>
-              <p className="text-slate-500 text-lg md:text-xl max-w-md mb-10 leading-relaxed font-medium">
-                {t("home.hero.description")}
+
+              <p className="text-slate-600 text-sm max-w-lg leading-relaxed mb-8">
+                {t('home.hero.description')}
               </p>
-              <div className="flex flex-wrap gap-4">
-                <button onClick={() => navigate('/signup-user')} className="px-10 py-2 bg-slate-900 text-white rounded-full font-bold hover:bg-blue-600 transition-all shadow-xl shadow-slate-200 flex items-center gap-2 group">
-                  {t("home.hero.cta")} <ArrowRight size={18} className="group-hover:translate-x-1 transition-all" />
+            </div>
+
+            <div className="space-y-5 pt-1">
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => navigate('/signup-user')}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer group"
+                >
+                  <span>{t('home.hero.cta')}</span>
+                  <ArrowRight
+                    className="w-3 h-3 text-indigo-100 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </button>
+
+                <a
+                  href="#how-it-works"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 hover:border-slate-300 text-xs font-semibold transition-colors"
+                >
+                  {t('home.howItWorks.title')}
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-slate-100 text-xs font-medium text-slate-500">
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+                  <span>Instant QR &amp; Rewards</span>
+                </span>
+                <span className="text-slate-300" aria-hidden="true">•</span>
+                <span>Multi-region merchant network</span>
               </div>
             </div>
           </motion.div>
 
-          {/* Carousel Block */}
-          <div className="lg:col-span-5 h-[400px] lg:h-auto rounded-[1.5rem] overflow-hidden border border-slate-100 relative shadow-2xl shadow-slate-100">
+          {/* HERO VISUAL CAROUSEL */}
+          <div className="lg:col-span-5 min-h-[340px] sm:min-h-[420px] lg:min-h-[460px] rounded-lg overflow-hidden border border-slate-200/90 bg-slate-900 shadow-card relative group">
             <AnimatePresence mode="wait">
               <motion.img
                 key={currentIndex}
                 src={heroImages[currentIndex]}
-                initial={{ opacity: 0, scale: 1.1 }}
+                alt={`${t('home.hero.titleLine1')} ${currentIndex + 1}`}
+                initial={{ opacity: 0.35, scale: 1.03 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 1 }}
+                exit={{ opacity: 0.35 }}
+                transition={{ duration: 0.5, ease: 'easeOut' }}
                 className="w-full h-full object-cover"
               />
             </AnimatePresence>
-            <div className="absolute bottom-8 left-8 flex gap-2">
-              {heroImages.map((_, i) => (
-                <button 
-                  key={i} onClick={() => setCurrentIndex(i)}
-                  className={`h-1.5 rounded-full transition-all ${currentIndex === i ? 'w-10 bg-white' : 'w-2 bg-white/40'}`} 
-                />
-              ))}
+
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/10 to-transparent pointer-events-none" />
+
+            <button
+              type="button"
+              onClick={prevSlide}
+              aria-label="Previous slide"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/95 hover:bg-white text-slate-800 border border-slate-200/70 shadow-sm flex items-center justify-center transition-all opacity-90 hover:opacity-100 cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={nextSlide}
+              aria-label="Next slide"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/95 hover:bg-white text-slate-800 border border-slate-200/70 shadow-sm flex items-center justify-center transition-all opacity-90 hover:opacity-100 cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+
+            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-1.5">
+                {heroImages.map((_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => setCurrentIndex(i)}
+                    aria-label={`Go to slide ${i + 1}`}
+                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                      currentIndex === i
+                        ? 'w-7 bg-white'
+                        : 'w-2 bg-white/45 hover:bg-white/75'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <span className="px-2.5 py-0.5 rounded-md bg-slate-950/70 backdrop-blur-xs border border-white/10 text-white text-xs font-medium tabular-nums">
+                {currentIndex + 1} / {heroImages.length}
+              </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. SOFT STATS GRID */}
-      <section className="pb-12 px-6">
-        <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
-          
-          <div className="p-10 rounded-[1rem] bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all">
-            <Users className="text-blue-600 mb-6" size={24} />
-            <h2 className="text-4xl font-bold tracking-tighter text-slate-900">
-              {loading ? "..." : <CountUp end={stats.totalUsers} separator="," />}
-            </h2>
-            <p className="text-slate-400 text-[10px] font-bold uppercase tracking-widest mt-2">{t('home.stats.items.0.label')}</p>
-          </div>
+      {/* SUMMARY METRICS STRIP */}
+      <section className="pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          {statsError && (
+            <div
+              role="alert"
+              className="mb-4 flex items-center justify-between gap-3 rounded-md border border-amber-200/90 bg-amber-50/90 px-4 py-3 text-xs text-amber-950 shadow-2xs"
+            >
+              <span className="font-medium">
+                Unable to refresh live platform metrics right now.
+              </span>
+              <button
+                type="button"
+                onClick={fetchSummary}
+                className="inline-flex items-center gap-1.5 rounded-full bg-white border border-amber-300/80 px-3 py-1 text-xs font-semibold text-amber-950 hover:bg-amber-100/60 transition-colors cursor-pointer shrink-0"
+              >
+                <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Retry</span>
+              </button>
+            </div>
+          )}
 
-          <div className="p-10 rounded-[1rem] bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all">
-            <Store className="text-indigo-600 mb-6" size={24} />
-            <h2 className="text-4xl font-bold tracking-tighter text-slate-900">
-              {loading ? "..." : <CountUp end={stats.totalShops} separator="," />}
-            </h2>
-            <p className="text-slate-400 text-[10px] font-bold uppercase tracking-widest mt-2">{t('home.stats.items.1.label')}</p>
-          </div>
-
-          {/* Market Volume (USA/IND) */}
-          <div className="col-span-2 p-10 rounded-[1rem] bg-slate-900 text-white flex flex-col md:flex-row justify-between items-center relative overflow-hidden group">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/20 blur-3xl" />
-            <div className="relative z-10 w-full md:w-auto mb-6 md:mb-0">
-              <p className="text-blue-400 text-[10px] font-bold uppercase tracking-widest mb-4">{t('home.stats.items.2.label')}</p>
-              <div className="flex gap-12">
-                <div>
-                  <span className="text-xs text-slate-400">USA</span>
-                  <h4 className="text-2xl font-bold">{loading ? "..." : `$${new Intl.NumberFormat().format(stats.totalUsa)}`}</h4>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {/* Total Users */}
+            <div className="bg-white rounded-md border border-slate-200/90 p-6 shadow-card hover:border-slate-300 transition-colors">
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  {t('home.stats.items.0.label')}
+                </span>
+                <div className="w-9 h-9 rounded bg-indigo-50 text-indigo-700 ring-1 ring-inset ring-indigo-600/15 flex items-center justify-center shrink-0">
+                  <Users className="w-4 h-4" aria-hidden="true" />
                 </div>
+              </div>
+              <div className="text-3xl font-bold tracking-tight text-slate-900 tabular-nums">
+                {loading ? (
+                  <span className="inline-block h-8 w-24 rounded-md bg-slate-100 animate-pulse" />
+                ) : (
+                  <CountUp end={stats.totalUsers} separator="," duration={1.1} />
+                )}
+              </div>
+              <p className="mt-2 text-xs text-slate-500">Enrolled loyalty members</p>
+            </div>
+
+            {/* Total Shops */}
+            <div className="bg-white rounded-md border border-slate-200/90 p-6 shadow-card hover:border-slate-300 transition-colors">
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  {t('home.stats.items.1.label')}
+                </span>
+                <div className="w-9 h-9 rounded bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/15 flex items-center justify-center shrink-0">
+                  <Store className="w-4 h-4" aria-hidden="true" />
+                </div>
+              </div>
+              <div className="text-3xl font-bold tracking-tight text-slate-900 tabular-nums">
+                {loading ? (
+                  <span className="inline-block h-8 w-24 rounded-md bg-slate-100 animate-pulse" />
+                ) : (
+                  <CountUp end={stats.totalShops} separator="," duration={1.1} />
+                )}
+              </div>
+              <p className="mt-2 text-xs text-slate-500">Participating partner locations</p>
+            </div>
+
+            {/* Regional Transaction Volume */}
+            <div className="sm:col-span-2 bg-slate-900 text-white rounded-md border border-slate-800 p-6 shadow-card flex flex-col justify-between">
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-indigo-300">
+                  {t('home.stats.items.2.label')}
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-slate-200">
+                  <Globe className="w-3.5 h-3.5 text-indigo-300 shrink-0" aria-hidden="true" />
+                  <span>Global Volume</span>
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-6 pt-1">
                 <div>
-                  <span className="text-xs text-slate-400">IND</span>
-                  <h4 className="text-2xl font-bold">{loading ? "..." : `₹${new Intl.NumberFormat().format(stats.totalInd)}`}</h4>
+                  <span className="block text-xs font-medium text-slate-400 mb-1">
+                    USA
+                  </span>
+                  <div className="text-xl font-bold tracking-tight text-white tabular-nums">
+                    {loading ? (
+                      <span className="inline-block h-7 w-28 rounded-md bg-slate-800 animate-pulse" />
+                    ) : (
+                      `$${new Intl.NumberFormat().format(stats.totalUsa)}`
+                    )}
+                  </div>
+                </div>
+
+                <div className="border-l border-slate-800 pl-6">
+                  <span className="block text-xs font-medium text-slate-400 mb-1">
+                    IND
+                  </span>
+                  <div className="text-xl font-bold tracking-tight text-white tabular-nums">
+                    {loading ? (
+                      <span className="inline-block h-7 w-28 rounded-md bg-slate-800 animate-pulse" />
+                    ) : (
+                      `₹${new Intl.NumberFormat().format(stats.totalInd)}`
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
-            <Globe className="text-slate-700 group-hover:text-blue-500 transition-colors" size={64} strokeWidth={1} />
           </div>
         </div>
       </section>
 
       {/* HOW IT WORKS */}
       <motion.section
+        id="how-it-works"
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={staggerContainer}
-        className="py-10 md:py-16 px-6"
+        viewport={{ once: true, amount: 0.15 }}
+        variants={sectionReveal}
+        className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-200/80 bg-white"
       >
         <div className="max-w-7xl mx-auto">
-          {/* Header */}
-          <div className="mb-8 md:mb-16">
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
+          <div className="mb-8 sm:mb-10">
+            <h2 className="text-xl font-bold tracking-tight text-slate-900">
               {t('home.howItWorks.title')}
             </h2>
-            <div className="mt-2 h-1 w-10 bg-emerald-500 rounded-full" />
+            <div className="mt-2.5 h-1 w-12 rounded-full bg-indigo-600" />
           </div>
 
-          {/* Grid: 2 columns on mobile (with 3rd spanning full), 3 columns on laptop */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8">
-            {[
-              { 
-                icon: <CheckCircle strokeWidth={1.5} />, 
-                title: t('home.howItWorks.steps.0.title'), 
-                desc: t('home.howItWorks.steps.0.desc'),
-                color: "text-emerald-600",
-                bg: "bg-emerald-50"
-              },
-              { 
-                icon: <Store strokeWidth={1.5} />, 
-                title: t('home.howItWorks.steps.1.title'), 
-                desc: t('home.howItWorks.steps.1.desc'),
-                color: "text-teal-600",
-                bg: "bg-teal-50"
-              },
-              { 
-                icon: <Gift strokeWidth={1.5} />, 
-                title: t('home.howItWorks.steps.2.title'), 
-                desc: t('home.howItWorks.steps.2.desc'),
-                color: "text-indigo-600",
-                bg: "bg-indigo-50"
-              },
-            ].map((step, i) => (
-              <motion.div
-                key={i}
-                variants={cardVariants}
-                /* Logic: First two take 1 col each, third takes 2 cols on mobile. All take 1 on md+ */
-                className={`group relative bg-white rounded-xl md:rounded-[1rem] p-5 md:p-7 border border-slate-100 hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-500 flex flex-col items-start text-start ${
-                  i === 2 ? "col-span-2 md:col-span-1" : "col-span-1"
-                }`}
-              >
-                {/* Step Number: Removed 'hidden' so it shows on mobile too */}
-                <span className="absolute top-4 right-4 md:top-6 md:right-6 text-[10px] md:text-xs font-black text-slate-200 group-hover:text-slate-300 transition-colors">
-                  0{i + 1}
-                </span>
+          <motion.div
+            variants={cardStagger}
+            className="grid grid-cols-1 md:grid-cols-3 gap-5"
+          >
+            {howItWorksSteps.map((step) => {
+              const IconComponent = step.icon;
+              return (
+                <motion.div
+                  key={step.number}
+                  variants={cardItem}
+                  className="rounded-md bg-slate-50/70 border border-slate-200/85 p-6 flex flex-col justify-between hover:bg-white hover:border-slate-300 hover:shadow-card-hover transition-all"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-5">
+                      <div
+                        className={`w-10 h-10 rounded flex items-center justify-center ${step.iconWrap}`}
+                      >
+                        <IconComponent className="w-5 h-5" strokeWidth={1.85} aria-hidden="true" />
+                      </div>
+                      <span className="rounded bg-white border border-slate-200/80 px-2 py-0.5 font-mono text-xs font-semibold text-slate-500 tabular-nums">
+                        {step.number}
+                      </span>
+                    </div>
 
-                {/* Icon: Slightly larger on mobile for better visibility */}
-                <div className={`mb-4 md:mb-6 w-10 h-10 md:w-12 md:h-12 ${step.bg} ${step.color} rounded-lg md:rounded-xl flex items-center justify-center transform group-hover:scale-110 transition-all duration-500`}>
-                  {React.cloneElement(step.icon, { className: "w-5 h-5 md:w-6 md:h-6" })}
-                </div>
-                
-                {/* Title: Increased size from text-[10px] to text-sm/base for readability */}
-                <h3 className="text-sm md:text-lg font-bold text-slate-900 mb-2 md:mb-3 tracking-tight leading-tight">
-                  {step.title}
-                </h3>
-                
-                {/* Description: Removed 'hidden md:block' so it's visible on mobile */}
-                <p className="text-slate-500 leading-relaxed text-xs md:text-sm">
-                  {step.desc}
-                </p>
-              </motion.div>
-            ))}
-          </div>
+                    <h3 className="text-sm font-semibold text-slate-900 mb-2">
+                      {step.title}
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      {step.desc}
+                    </p>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </motion.div>
         </div>
       </motion.section>
 
@@ -277,49 +496,46 @@ export default function Home() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.15 }}
-        variants={staggerContainer}
-        className="py-10 md:py-16 px-6"
+        variants={sectionReveal}
+        className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-200/80"
       >
-        {/* max-w-5xl makes the section slightly more compact on laptops */}
         <div className="max-w-7xl mx-auto">
-          <div className="mb-10 md:mb-16">
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight mb-3">
+          <div className="mb-8 sm:mb-10">
+            <h2 className="text-xl font-bold tracking-tight text-slate-900 mb-2">
               {t('home.mobile.title')}
             </h2>
-            <p className="text-slate-500 max-w-xl text-sm md:text-base">
+            <p className="text-xs text-slate-600 max-w-3xl leading-relaxed">
               {t('home.mobile.subtitle')}
             </p>
           </div>
 
-          {/* grid-cols-2 for mobile (2 columns), lg:grid-cols-4 for laptop */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
-            {[
-              { icon: <Smartphone />, title: t('home.mobile.features.0.title'), desc: t('home.mobile.features.0.desc'), color: 'bg-blue-50 text-blue-600' },
-              { icon: <Bell />, title: t('home.mobile.features.1.title'), desc: t('home.mobile.features.1.desc'), color: 'bg-indigo-50 text-indigo-600' },
-              { icon: <MapPin />, title: t('home.mobile.features.2.title'), desc: t('home.mobile.features.2.desc'), color: 'bg-violet-50 text-violet-600' },
-              { icon: <TrendingUp />, title: t('home.mobile.features.3.title'), desc: t('home.mobile.features.3.desc'), color: 'bg-sky-50 text-sky-600' },
-            ].map((feature, i) => (
-              <motion.div
-                key={i}
-                variants={cardVariants}
-                // p-5 for mobile, p-7 for laptop to keep it smaller than before
-                className="group p-5 md:p-7 rounded-2xl md:rounded-[1rem] bg-white border border-slate-100 hover:shadow-xl hover:shadow-slate-200/60 transition-all duration-500"
-              >
-                {/* Smaller icon wrapper for a "tighter" feel */}
-                <div className={`w-10 h-10 md:w-12 md:h-12 rounded-lg ${feature.color} flex items-center justify-center mb-4 md:mb-6 transform group-hover:scale-110 transition-all duration-500 shadow-sm`}>
-                  {React.cloneElement(feature.icon, { strokeWidth: 2, className: "w-5 h-5 md:w-6 md:h-6" })}
-                </div>
-                
-                <h4 className="font-bold text-slate-900 mb-2 text-sm md:text-lg leading-tight">
-                  {feature.title}
-                </h4>
-                
-                <p className="text-slate-500 text-[11px] md:text-sm leading-relaxed">
-                  {feature.desc}
-                </p>
-              </motion.div>
-            ))}
-          </div>
+          <motion.div
+            variants={cardStagger}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+          >
+            {mobileFeatures.map((feature, index) => {
+              const IconComponent = feature.icon;
+              return (
+                <motion.div
+                  key={index}
+                  variants={cardItem}
+                  className="rounded-md bg-white border border-slate-200/90 p-6 shadow-card hover:border-slate-300 hover:shadow-card-hover transition-all"
+                >
+                  <div
+                    className={`w-10 h-10 rounded flex items-center justify-center mb-5 ${feature.iconWrap}`}
+                  >
+                    <IconComponent className="w-5 h-5" strokeWidth={1.85} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-sm font-semibold text-slate-900 mb-2">
+                    {feature.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    {feature.desc}
+                  </p>
+                </motion.div>
+              );
+            })}
+          </motion.div>
         </div>
       </motion.section>
 
@@ -328,116 +544,104 @@ export default function Home() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.15 }}
-        variants={staggerContainer}
-        className="py-10 md:py-16 px-6"
+        variants={sectionReveal}
+        className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-200/80 bg-white"
       >
         <div className="max-w-7xl mx-auto">
-          {/* Header */}
-          <div className="mb-8 md:mb-12">
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight mb-2">
+          <div className="mb-8 sm:mb-10">
+            <h2 className="text-xl font-bold tracking-tight text-slate-900 mb-2">
               {t('home.categories.title')}
             </h2>
-            <p className="text-slate-500 max-w-xl text-xs md:text-sm">
+            <p className="text-xs text-slate-600 max-w-2xl leading-relaxed">
               {t('home.categories.subtitle')}
             </p>
           </div>
 
-          {/* Grid: 2 columns on mobile, lg:6 on laptop. Increased gap for better spacing */}
-          <div className="grid grid-cols-3 lg:grid-cols-6 gap-2 md:gap-4">
-            {[
-              { icon: <Coffee />, name: t('home.categories.items.0.name'), count: t('home.categories.items.0.count'), color: 'bg-orange-50 text-orange-600' },
-              { icon: <Utensils />, name: t('home.categories.items.1.name'), count: t('home.categories.items.1.count'), color: 'bg-rose-50 text-rose-600' },
-              { icon: <ShoppingBag />, name: t('home.categories.items.2.name'), count: t('home.categories.items.2.count'), color: 'bg-emerald-50 text-emerald-600' },
-              { icon: <Car />, name: t('home.categories.items.3.name'), count: t('home.categories.items.3.count'), color: 'bg-blue-50 text-blue-600' },
-              { icon: <Heart />, name: t('home.categories.items.4.name'), count: t('home.categories.items.4.count'), color: 'bg-pink-50 text-pink-600' },
-              { icon: <Gamepad2 />, name: t('home.categories.items.5.name'), count: t('home.categories.items.5.count'), color: 'bg-indigo-50 text-indigo-600' },
-            ].map((category, i) => (
-              <motion.div
-                key={i}
-                variants={cardVariants}
-                /* Increased mobile padding to p-5 for a more premium feel */
-                className="group flex flex-col items-center p-5 md:p-5 rounded-xl md:rounded-[1rem] bg-white border border-slate-100 hover:shadow-lg hover:shadow-slate-200/50 transition-all duration-500 cursor-pointer"
-              >
-                {/* Icon Wrapper: Increased mobile size to w-11 */}
-                <div className={`w-11 h-11 md:w-12 md:h-12 flex items-center justify-center rounded-xl ${category.color} mb-3 transform group-hover:scale-110 transition-all duration-500`}>
-                  {React.cloneElement(category.icon, { strokeWidth: 2, className: "w-5 h-5 md:w-5 md:h-5" })}
-                </div>
-                
-                {/* Title: Increased mobile font from 10px to text-sm */}
-                <h4 className="text-sm md:text-sm font-bold text-slate-900 text-center leading-tight">
-                  {category.name}
-                </h4>
-                
-                {/* Count Badge: Increased font from 8px to 10px */}
-                <div className="mt-2 px-2 py-0.5 rounded-full bg-slate-50 border border-slate-100">
-                  <span className="text-[10px] font-semibold text-slate-400">
+          <motion.div
+            variants={cardStagger}
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4"
+          >
+            {storeCategories.map((category, index) => {
+              const IconComponent = category.icon;
+              return (
+                <motion.div
+                  key={index}
+                  variants={cardItem}
+                  className="rounded-md bg-slate-50/70 border border-slate-200/85 p-5 flex flex-col items-center text-center hover:bg-white hover:border-slate-300 hover:shadow-card-hover transition-all"
+                >
+                  <div
+                    className={`w-11 h-11 rounded flex items-center justify-center mb-3.5 ${category.iconWrap}`}
+                  >
+                    <IconComponent className="w-5 h-5" strokeWidth={1.85} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-sm font-semibold text-slate-900 leading-snug">
+                    {category.name}
+                  </h3>
+                  <span className="mt-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-white text-slate-600 border border-slate-200/85 tabular-nums">
                     {category.count}
                   </span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+                </motion.div>
+              );
+            })}
+          </motion.div>
         </div>
       </motion.section>
 
-      <LoyaltyShowcase/>
+      {/* LOYALTY SHOWCASE */}
+      <section className="border-t border-slate-200/80 bg-slate-50/80">
+        <LoyaltyShowcase />
+      </section>
 
       {/* FINAL CTA */}
       <motion.section
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="py-10 md:py-16 px-6"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionReveal}
+        className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-200/80 bg-white"
       >
-        {/* Modern "White Island" Container: Pure white with soft slate border */}
-        <div className="max-w-7xl mx-auto bg-white border border-slate-100 rounded-[1rem] p-8 md:p-10 text-center relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.04)]">
-          
-          {/* Decorative Elements: Ultra-soft grey/indigo glows instead of blue */}
-          <div className="absolute top-0 right-0 -mr-16 -mt-16 w-80 h-80 bg-slate-50 rounded-full blur-3xl pointer-events-none opacity-50" />
-          <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-64 h-64 bg-indigo-50/30 rounded-full blur-2xl pointer-events-none" />
+        <div className="max-w-7xl mx-auto">
+          <div className="rounded-2xl bg-slate-50/90 border border-slate-200/90 shadow-card px-6 py-10 sm:px-12 sm:py-14 text-center">
+            <div className="max-w-2xl mx-auto">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-indigo-200/75 text-indigo-700 text-xs font-semibold tracking-wide mb-5 shadow-2xs">
+                <Sparkles className="w-3.5 h-3.5 text-indigo-600" aria-hidden="true" />
+                <span>{t('home.finalCTA.topTitle')}</span>
+              </div>
 
-          <div className="relative z-10 max-w-2xl mx-auto">
-            {/* Small Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-slate-100 text-slate-500 text-[10px] font-bold uppercase tracking-[0.15em] mb-6">
-              <Sparkles className="w-3 h-3 text-indigo-500" />
-              {t('home.finalCTA.topTitle')}
-            </div>
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 mb-4">
+                {t('home.finalCTA.title')}
+              </h2>
 
-            <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight mb-4 md:mb-6">
-              {t('home.finalCTA.title')}
-            </h2>
-            
-            <p className="text-slate-500 text-sm md:text-lg mb-8 md:mb-10 leading-relaxed px-4 font-medium">
-              {t('home.finalCTA.subtitle')}
-            </p>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-8">
+                {t('home.finalCTA.subtitle')}
+              </p>
 
-            {/* Buttons: High-contrast Minimalist Style */}
-            <div className="flex flex-col sm:flex-row justify-center items-center gap-3 md:gap-4 px-4">
-              
-              {/* Primary CTA: Solid Slate/Black for impact */}
-              <motion.button
-                whileHover={{ scale: 1.02, y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => navigate('/signup-user')}
-                className="group flex items-center justify-center gap-2 px-8 py-2 bg-slate-900 text-white font-bold text-sm md:text-base rounded-full transition-all duration-300 w-full sm:w-auto shadow-xl shadow-slate-200"
-              >
-                {t('home.finalCTA.userCTA')}
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-white/70" />
-              </motion.button>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => navigate('/signup-user')}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer group"
+                >
+                  <span>{t('home.finalCTA.userCTA')}</span>
+                  <ArrowRight
+                    className="w-3 h-3 text-indigo-100 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </button>
 
-              {/* Secondary CTA: Soft Ghost/Border Style */}
-              <motion.a
-                href="https://subscription.ifaceh.com/subscription"
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.02, y: -2, backgroundColor: '#f8fafc' }}
-                whileTap={{ scale: 0.98 }}
-                className="group flex items-center justify-center gap-2 px-8 py-2 bg-white text-slate-600 font-bold text-sm md:text-base rounded-full transition-all duration-300 w-full sm:w-auto border border-slate-200"
-              >
-                {t('home.finalCTA.businessCTA')}
-                <Store className="w-4 h-4 text-slate-400 group-hover:text-slate-600 transition-colors" />
-              </motion.a>
+                <a
+                  href="https://subscription.ifaceh.com/subscription"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-white hover:bg-slate-100/80 text-slate-700 border border-slate-200 hover:border-slate-300 text-xs font-semibold transition-colors group"
+                >
+                  <span>{t('home.finalCTA.businessCTA')}</span>
+                  <Store
+                    className="w-3.5 h-3.5 text-slate-500 group-hover:text-slate-700 transition-colors"
+                    aria-hidden="true"
+                  />
+                </a>
+              </div>
             </div>
           </div>
         </div>
