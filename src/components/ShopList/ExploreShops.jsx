@@ -619,14 +619,21 @@ export default function ExploreShops() {
             }
             if (city) url += `&city=${encodeURIComponent(city)}`;
             const response = await fetchWithAuth(url, { credentials: 'include' });
+            // if (!response.ok) {
+            //     if (response.status === 401) {
+            //         localStorage.clear();
+            //         navigate('/signin');
+            //         return;
+            //     }
+            //     throw new Error('Failed to load shops');
+            // }
+
+            if (response.status === 401) return;
+
             if (!response.ok) {
-                if (response.status === 401) {
-                    localStorage.clear();
-                    navigate('/signin');
-                    return;
-                }
                 throw new Error('Failed to load shops');
             }
+
             const data = await response.json();
             const normalizedData = data.content.map((shop) => ({
                 ...shop,
@@ -654,14 +661,21 @@ export default function ExploreShops() {
                 `${API_BASE}/generate?shopId=${shop.shopId}&userId=${userId}`,
                 { credentials: 'include' }
             );
+            // if (!response.ok) {
+            //     if (response.status === 401) {
+            //         localStorage.clear();
+            //         navigate('/signin');
+            //         return;
+            //     }
+            //     throw new Error('Failed to generate QR code');
+            // }
+
+            if (response.status === 401) return;
+
             if (!response.ok) {
-                if (response.status === 401) {
-                    localStorage.clear();
-                    navigate('/signin');
-                    return;
-                }
                 throw new Error('Failed to generate QR code');
             }
+
             const data = await response.json();
             setQrData({
                 qrCode: data.qrCodeImage,

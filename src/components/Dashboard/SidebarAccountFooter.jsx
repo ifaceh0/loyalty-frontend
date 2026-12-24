@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { LogOut, UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { API_BASE_URL } from "../../apiConfig";
+import { clearClientSession } from "../../auth/session";
 
 const LOGOUT_API = `${API_BASE_URL}/api/auth/logout`;
 
@@ -20,20 +21,44 @@ export default function SidebarAccountFooter({ onAfterLogout }) {
     setUserEmail(localStorage.getItem("email") || "");
   }, [location]);
 
-  const handleLogout = async () => {
+  // const handleLogout = async () => {
+  //   if (loggingOut) return;
+  //   setLoggingOut(true);
+  //   try {
+  //     await fetch(LOGOUT_API, { method: "POST", credentials: "include" });
+  //   } catch {
+  //     // Clear local session even if backend logout fails
+  //   }
+  //   localStorage.clear();
+  //   setUserName("");
+  //   setUserEmail("");
+  //   setLoggingOut(false);
+  //   onAfterLogout?.();
+  //   navigate("/signin");
+  // };
+
+  const handleLogout = () => {
     if (loggingOut) return;
+
     setLoggingOut(true);
-    try {
-      await fetch(LOGOUT_API, { method: "POST", credentials: "include" });
-    } catch {
-      // Clear local session even if backend logout fails
-    }
-    localStorage.clear();
+
+    // Invalidate the backend session.
+    fetch(LOGOUT_API, {
+      method: "POST",
+      credentials: "include",
+    }).catch((error) => {
+      console.error("Backend logout request failed:", error);
+    });
+
+    // Clear local authentication immediately.
+    clearClientSession();
+
     setUserName("");
     setUserEmail("");
-    setLoggingOut(false);
+
     onAfterLogout?.();
-    navigate("/signin");
+
+    navigate("/signin", { replace: true });
   };
 
   const displayName =

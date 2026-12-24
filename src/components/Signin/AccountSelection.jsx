@@ -458,7 +458,7 @@ import {
   MonitorCheck,
   KeyRound,
 } from 'lucide-react';
-
+import { clearClientSession } from '../../auth/session';
 import { API_BASE_URL } from '../../apiConfig';
 
 const ROLE_CONFIG = {
@@ -632,7 +632,14 @@ export default function AccountSelection() {
 
         const data = await response.json();
 
+        // if (!response.ok) {
+        //   throw new Error(
+        //     data.message || 'Your login session has expired.'
+        //   );
+        // }
         if (!response.ok) {
+          clearClientSession();
+
           throw new Error(
             data.message || 'Your login session has expired.'
           );
@@ -692,6 +699,15 @@ export default function AccountSelection() {
   const finishLogin = (data) => {
     const loginRole = data.role;
 
+    if (!['SHOPKEEPER', 'USER', 'EMPLOYEE'].includes(loginRole)) {
+      clearClientSession();
+      setError('Unknown account type. Please contact support.');
+      return;
+    }
+
+    // Remove stale session data before saving the selected account.
+    clearClientSession();
+
     localStorage.setItem('isLoggedIn', 'true');
     localStorage.setItem('id', String(data.id || ''));
     localStorage.setItem('name', data.name || '');
@@ -749,9 +765,27 @@ export default function AccountSelection() {
 
       const data = await response.json();
 
+      // if (!response.ok) {
+      //   throw new Error(
+      //     data.message || data.error || 'Unable to complete login.'
+      //   );
+      // }
+
       if (!response.ok) {
+        if (response.status === 401) {
+          clearClientSession();
+        }
+
         throw new Error(
           data.message || data.error || 'Unable to complete login.'
+        );
+      }
+
+      if (data.role !== roleInfo.role) {
+        clearClientSession();
+
+        throw new Error(
+          'Selected account could not be verified. Please sign in again.'
         );
       }
 

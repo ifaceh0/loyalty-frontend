@@ -1452,6 +1452,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { API_BASE_URL } from '../../apiConfig';
+import { clearClientSession } from '../../auth/session';
 
 const SUBSCRIPTION_REDIRECT_URL = 'https://subscription.ifaceh.com/subscription';
 
@@ -1627,14 +1628,29 @@ const Signin = () => {
     const loginId = data.id;
     const loginName = data.name;
 
-    if (!loginRole) {
+    // if (!loginRole) {
+    //   setError(
+    //     t('signin.error.unknownRole', {
+    //       role: 'Unknown',
+    //     })
+    //   );
+    //   return;
+    // }
+
+    const allowedRoles = ["SHOPKEEPER", "USER", "EMPLOYEE"];
+
+    if (!allowedRoles.includes(loginRole)) {
+      clearClientSession();
       setError(
-        t('signin.error.unknownRole', {
-          role: 'Unknown',
+        t("signin.error.unknownRole", {
+          role: loginRole || "Unknown",
         })
       );
       return;
     }
+
+    // Start with a clean client session.
+    clearClientSession();
 
     localStorage.setItem('isLoggedIn', 'true');
     localStorage.setItem('id', String(loginId || ''));
@@ -1668,9 +1684,12 @@ const Signin = () => {
         case 'EMPLOYEE':
           navigate('/employee/dashboard', { replace: true });
           break;
+        // default:
+        //   localStorage.removeItem('isLoggedIn');
+        //   localStorage.removeItem('role');
+        //   setSuccess(false);
         default:
-          localStorage.removeItem('isLoggedIn');
-          localStorage.removeItem('role');
+          clearClientSession();
           setSuccess(false);
           setError(
             t('signin.error.unknownRole', {
@@ -1738,6 +1757,9 @@ const Signin = () => {
 
         throw new Error(errorMessage || t('signin.error.invalidCredentials'));
       }
+
+      // Clear stale client session only after successful authentication.
+      clearClientSession();
 
       if (
         data.role ||

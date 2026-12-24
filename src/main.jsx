@@ -199,6 +199,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router-dom";
+import SessionSync from "./auth/SessionSync.jsx";
 
 import "./index.css";
 import "./i18n";
@@ -209,6 +210,7 @@ import { SidebarProvider } from "./context/SidebarContext.jsx";
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <SidebarProvider>
+      <SessionSync />
       <RouterProvider router={router} />
     </SidebarProvider>
   </StrictMode>,

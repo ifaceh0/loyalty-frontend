@@ -379,7 +379,8 @@
 
 
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+// import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { FaChevronDown } from 'react-icons/fa';
 import {
@@ -394,6 +395,8 @@ import { useSidebar } from '../../context/SidebarContext';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { API_BASE_URL } from '../../apiConfig';
+import { fetchWithAuth } from '../../auth/fetchWithAuth';
+import { clearClientSession } from '../../auth/session';
 import LanguageSelector from './LanguageSelector';
 
 const LOGOUT_API = `${API_BASE_URL}/api/auth/logout`;
@@ -418,11 +421,11 @@ export default function Header() {
   const signUpRef = useRef(null);
   const userMenuRef = useRef(null);
 
-  const clearClientSession = useCallback(() => {
-    localStorage.clear();
-    setIsLoggedIn(false);
-    setUserName('');
-  }, []);
+  // const clearClientSession = useCallback(() => {
+  //   localStorage.clear();
+  //   setIsLoggedIn(false);
+  //   setUserName('');
+  // }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -437,21 +440,35 @@ export default function Header() {
       }
 
       try {
-        const res = await fetch(`${API_BASE_URL}/api/auth/current-user`, {
-          credentials: 'include',
-        });
+        // const res = await fetch(`${API_BASE_URL}/api/auth/current-user`, {
+        //   credentials: 'include',
+        // });
+        const res = await fetchWithAuth(
+          `${API_BASE_URL}/api/auth/current-user`
+        );
         if (cancelled) return;
 
+        // if (!res.ok) {
+        //   clearClientSession();
+        //   const path = location.pathname;
+        //   const isPrivate =
+        //     path.startsWith('/shopkeeper') ||
+        //     path.startsWith('/user') ||
+        //     path.startsWith('/employee');
+        //   if (isPrivate) {
+        //     navigate('/signin', { replace: true });
+        //   }
+        //   return;
+        // }
+
+        if (res.status === 401) {
+          setIsLoggedIn(false);
+          setUserName('');
+          return;
+        }
+
         if (!res.ok) {
-          clearClientSession();
-          const path = location.pathname;
-          const isPrivate =
-            path.startsWith('/shopkeeper') ||
-            path.startsWith('/user') ||
-            path.startsWith('/employee');
-          if (isPrivate) {
-            navigate('/signin', { replace: true });
-          }
+          // Keep the current client state for 403 and server errors.
           return;
         }
 
@@ -478,7 +495,8 @@ export default function Header() {
       cancelled = true;
       document.removeEventListener('visibilitychange', onVisible);
     };
-  }, [location, navigate, clearClientSession]);
+  // }, [location, navigate, clearClientSession]);
+  }, [location, navigate]);
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -512,16 +530,37 @@ export default function Header() {
     };
   }, []);
 
-  const handleLogout = async () => {
-    try {
-      await fetch(LOGOUT_API, { method: 'POST', credentials: 'include' });
-    } catch {
-      // Preserve client cleanup even if network call fails
-    }
+  // const handleLogout = async () => {
+  //   try {
+  //     await fetch(LOGOUT_API, { method: 'POST', credentials: 'include' });
+  //   } catch {
+  //     // Preserve client cleanup even if network call fails
+  //   }
+  //   clearClientSession();
+  //   setUserMenuOpen(false);
+  //   setMobileMenuOpen(false);
+  //   navigate('/signin');
+  // };
+    
+  const handleLogout = () => {
+    // Invalidate the backend session.
+    fetch(LOGOUT_API, {
+      method: "POST",
+      credentials: "include",
+    }).catch((error) => {
+      console.error("Backend logout request failed:", error);
+    });
+
+    // Clear local session immediately.
     clearClientSession();
+
+    setIsLoggedIn(false);
+    setUserName("");
+
     setUserMenuOpen(false);
     setMobileMenuOpen(false);
-    navigate('/signin');
+
+    navigate("/signin", { replace: true });
   };
 
   const navLinkClasses = ({ isActive }) =>

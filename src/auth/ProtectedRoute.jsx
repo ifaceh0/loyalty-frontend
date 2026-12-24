@@ -1,15 +1,14 @@
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import { getRoleDashboardPath } from "./roleDashboardPaths.js";
 
 const ProtectedRoute = ({ children, allowedRoles }) => {
-  const location = useLocation();
   const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
   const role = localStorage.getItem("role");
   const roleDashboardPath = getRoleDashboardPath(role);
 
   // A role value alone is not proof of an active frontend session.
   if (!isLoggedIn || !roleDashboardPath) {
-    return <Navigate to="/signin" replace state={{ from: location }} />;
+    return <Navigate to="/signin" replace />;
   }
 
   // Keep authenticated users inside their own role area.

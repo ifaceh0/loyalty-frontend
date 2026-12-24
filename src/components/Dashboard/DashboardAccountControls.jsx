@@ -3,6 +3,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { LogOut, ShieldCheck, UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { API_BASE_URL } from "../../apiConfig";
+import { fetchWithAuth } from "../../auth/fetchWithAuth";
+import { clearClientSession } from "../../auth/session";
 import { getRoleTheme } from "../../theme/designTokens";
 import LanguageSelector from "../Header/LanguageSelector";
 
@@ -25,13 +27,42 @@ export default function DashboardAccountControls({ role }) {
     ? roleTheme.classes.focusRing
     : "focus-visible:ring-2 focus-visible:ring-slate-600 focus-visible:ring-offset-2";
 
-  const clearClientSession = () => {
-    localStorage.clear();
+  // const clearClientSession = () => {
+  //   localStorage.clear();
+  //   setUserName("");
+  // };
+
+  const clearSession = () => {
+    clearClientSession();
     setUserName("");
   };
 
   useEffect(() => {
     let cancelled = false;
+
+    // const verifySession = async () => {
+    //   if (localStorage.getItem("isLoggedIn") !== "true") {
+    //     if (!cancelled) setUserName("");
+    //     return;
+    //   }
+
+    //   try {
+    //     const response = await fetch(`${API_BASE_URL}/api/auth/current-user`, {
+    //       credentials: "include",
+    //     });
+    //     if (cancelled) return;
+
+    //     if (!response.ok) {
+    //       clearClientSession();
+    //       navigate("/signin", { replace: true });
+    //       return;
+    //     }
+
+    //     setUserName(localStorage.getItem("name") || "");
+    //   } catch {
+    //     if (!cancelled) setUserName(localStorage.getItem("name") || "");
+    //   }
+    // };
 
     const verifySession = async () => {
       if (localStorage.getItem("isLoggedIn") !== "true") {
@@ -40,20 +71,26 @@ export default function DashboardAccountControls({ role }) {
       }
 
       try {
-        const response = await fetch(`${API_BASE_URL}/api/auth/current-user`, {
-          credentials: "include",
-        });
+        const response = await fetchWithAuth(
+          `${API_BASE_URL}/api/auth/current-user`
+        );
+
         if (cancelled) return;
 
-        if (!response.ok) {
-          clearClientSession();
-          navigate("/signin", { replace: true });
+        if (response.status === 401) {
+          setUserName("");
           return;
         }
 
-        setUserName(localStorage.getItem("name") || "");
-      } catch {
-        if (!cancelled) setUserName(localStorage.getItem("name") || "");
+        if (response.ok) {
+          setUserName(localStorage.getItem("name") || "");
+        }
+
+        // For 403, 500, or other errors, don't clear the session.
+      } catch (error) {
+        if (!cancelled) {
+          console.error("Session verification failed:", error);
+        }
       }
     };
 
@@ -79,15 +116,33 @@ export default function DashboardAccountControls({ role }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
-  const handleLogout = async () => {
-    try {
-      await fetch(LOGOUT_API, { method: "POST", credentials: "include" });
-    } catch {
-      // The local session is still cleared if the backend cannot be reached.
-    }
+  // const handleLogout = async () => {
+  //   try {
+  //     await fetch(LOGOUT_API, { method: "POST", credentials: "include" });
+  //   } catch {
+  //     // The local session is still cleared if the backend cannot be reached.
+  //   }
+  //   clearClientSession();
+  //   setMenuOpen(false);
+  //   navigate("/signin");
+  // };
+
+  const handleLogout = () => {
+    // Start backend logout to invalidate the server-side session.
+    fetch(LOGOUT_API, {
+      method: "POST",
+      credentials: "include",
+    }).catch((error) => {
+      console.error("Backend logout request failed:", error);
+    });
+
+    // Clear the local session immediately.
     clearClientSession();
+
+    setUserName("");
     setMenuOpen(false);
-    navigate("/signin");
+
+    navigate("/signin", { replace: true });
   };
 
   const initial = userName?.trim()?.charAt(0)?.toUpperCase();

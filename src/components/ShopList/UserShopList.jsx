@@ -434,12 +434,18 @@ export default function UserShopList() {
                 { credentials: 'include' }
             );
 
+            // if (!response.ok) {
+            //     if (response.status === 401) {
+            //         localStorage.clear();
+            //         navigate('/signin');
+            //         return;
+            //     }
+            //     throw new Error('Failed to load shops');
+            // }
+
+            if (response.status === 401) return;
+
             if (!response.ok) {
-                if (response.status === 401) {
-                    localStorage.clear();
-                    navigate('/signin');
-                    return;
-                }
                 throw new Error('Failed to load shops');
             }
 
@@ -477,12 +483,18 @@ export default function UserShopList() {
                 { credentials: 'include' }
             );
 
+            // if (!response.ok) {
+            //     if (response.status === 401) {
+            //         localStorage.clear();
+            //         navigate('/signin');
+            //         return;
+            //     }
+            //     throw new Error('Failed to generate QR code');
+            // }
+
+            if (response.status === 401) return;
+
             if (!response.ok) {
-                if (response.status === 401) {
-                    localStorage.clear();
-                    navigate('/signin');
-                    return;
-                }
                 throw new Error('Failed to generate QR code');
             }
 
